@@ -2,34 +2,36 @@ from opt_model.functions import OptRules, OptObjective, OptConstraints, OptSets,
 import pulp
 import os
 import time
+import pandas as pd
 
 class OptModel:
-    def __init__(self, trucks, tasks, pv, grid, time, Generator):
+    def __init__(self, trucks, tasks, pv, grid, time, Generator, BESS):
         self.trucks = trucks
         self.tasks = tasks
         self.pv = pv
         self.grid = grid
         self.time = time
         self.conv_gen = Generator
+        self.BESS = BESS
 
     def build_model(self):
         # 1. Crear modelo base
         self.model = pulp.LpProblem("Microgrid_Operation_Model", pulp.LpMinimize)
 
         # 2. Cargar reglas comunes
-        rules = OptRules(self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen)
+        rules = OptRules(self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
 
         # 3. Construir conjuntos, variables, restricciones y objetivo
-        OptSets.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen)
+        OptSets.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
         OptSets.build_sets(rules, self.model)
 
-        OptVars.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen)
+        OptVars.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
         OptVars.build_all_variables(rules, self.model)
 
-        OptConstraints.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen)
+        OptConstraints.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
         OptConstraints.build_all_constraints(rules, self.model)
 
-        OptObjective.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen)
+        OptObjective.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
         OptObjective.build_objective_connected_to_grid(rules, self.model)
 
         # 4. Exportar modelo a archivo .lp
@@ -87,3 +89,38 @@ class OptModel:
             print("No se encontró solución óptima.")
 
         return self.status
+    
+    def get_solution_by_name(self, variable_prefix, save_to=None):
+        """
+        Extrae las variables cuya etiqueta contiene `variable_prefix` y tienen valor distinto de cero.
+        """
+        if not hasattr(self, 'model'):
+            raise RuntimeError("Primero debes construir y resolver el modelo.")
+
+
+        filtered = {
+            var.name: var.varValue
+            for var in self.model.variables()
+            if variable_prefix in var.name and var.varValue is not None and abs(var.varValue) > 1e-6
+        }
+
+        df = pd.DataFrame(filtered.items(), columns=["Variable", "Value"])
+
+    def get_var(self, variable_dict, index_names,opt_model):
+        data = []
+        for var_name, var in variable_dict.items():
+            if hasattr(var, 'varValue'):  # Verificar que la variable tenga un valor asociado
+                indices= []
+                if 'nodes' in index_names:
+                 node_index = next((t for t in opt_model.model.B if t in var_name), None)
+                 indices.append(node_index)
+            
+                parts = var.name.split('_') 
+                indices.append(float(parts[-1]))   
+
+                # Extraer índices del nombre
+                data.append((*indices, var.varValue))  # Crear una entrada con índices y valor
+
+        var_values = pd.DataFrame(data, columns=index_names + ['Value'])
+        var_values.set_index(index_names, inplace=True)
+        return var_values

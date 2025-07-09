@@ -1,19 +1,33 @@
 import in_out.reader as reader
-
+import math
 class Grid:
     def __init__(self):
         self.archivo = 'data/datos.xlsx'
         self.hoja = 'Grid'
+        self.hoja_nodos = 'Nodos'
 
     def get(self, column, keys= None):
         if keys:
             i = reader.get_column(self.archivo, self.hoja, 'id').index(keys)
             return reader.get_column(self.archivo, self.hoja, column)[i]
         else:
+            reader.get_column(self.archivo, self.hoja, column)
             return reader.get_column(self.archivo, self.hoja, column)
+        
+    def getN(self, column, keys= None):
+        if keys:
+            i = reader.get_column(self.archivo, self.hoja_nodos, 'id').index(keys)
+            return reader.get_column(self.archivo, self.hoja_nodos, column)[i]
+        else:
+            reader.get_column(self.archivo, self.hoja_nodos, column)
+            return reader.get_column(self.archivo, self.hoja_nodos, column)
 
     def get_nodes(self, keys= None):
-        return self.get('nodes', keys)
+        lista_nodos = []
+        for x in self.getN('nodes', keys):
+            if (x!= '600'):
+                lista_nodos.append(x)
+        return lista_nodos
     
     def get_conect_in(self, keys= None):
         return self.get('conect_in', keys)
@@ -70,3 +84,9 @@ class Grid:
             except Exception as e:
                 print(f"Error al obtener nodo de origen para la línea '{i}': {e}")
         return lines_out
+    
+    def get_reactance(self, keys= None):
+        return float(self.get('reactance', keys))
+    
+    def get_flow_limit(self, keys= None):
+        return float(self.get('max_flow_real', keys))

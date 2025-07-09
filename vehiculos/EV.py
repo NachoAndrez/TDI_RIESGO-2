@@ -31,5 +31,11 @@ class Truck:
             if node not in nodes_conect:
                 nodes_conect[node] = []
             nodes_conect[node].append(i)
-        return nodes_conect 
+        return nodes_conect
+
+    def get_eta_c(self, keys=None):
+        return self.get('charge_efficiency', keys)
+
+    def get_eta_d(self, keys=None):
+        return self.get('discharge_efficiency', keys) 
     

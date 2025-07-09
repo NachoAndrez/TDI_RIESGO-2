@@ -6,13 +6,14 @@ import time
 
 class OptRules(object):
 
-    def __init__(self,trucks, tasks, pv, grid, time, Generator):
+    def __init__(self,trucks, tasks, pv, grid, time, Generator, BESS):
         self.trucks = trucks
         self.tasks  = tasks
         self.pv     = pv
         self.grid   = grid
         self.time   = time
         self.conv_gen = Generator
+        self.batteries = BESS
 
 
 
@@ -32,7 +33,8 @@ class OptSets(OptRules):
         model.V = self.trucks.get_names()  # e.g., ['EV1', 'EV2', ...]
 
         # Vtaks: conjunto de tareas para cada vehículo
-        model.Vtask = self.tasks.get_task_min_per_EV(list(model.V)[0]) 
+        model.Vtask = list(self.tasks.get_list_max_per_EV(list(model.V)[0]))
+
 
         # Vb: conjunto de vehículos asignados a cada barra (diccionario b → [v1, v2...])
         model.Vb = self.trucks.get_node_conect(model.V)  # e.g., {'633': ['EV1'], '692': ['EV2']}
@@ -62,7 +64,7 @@ class OptVars(OptRules):
         for b in model.B:
             for t in model.T:
                 model.Pgrid[(b, t)] = pulp.LpVariable(
-                    f"Pgrid_{b}_{t}", lowBound=0, cat='Continuous'
+                    f"Pgrid_{b}_{t}", cat='Continuous'
                 )
 
         model.PD = {}
@@ -155,103 +157,155 @@ class OptVars(OptRules):
 
         model.y = {}
         for v in model.V:
-            for t in model.T:
-                model.y[(v, t)] = pulp.LpVariable(
-                    f"y_{v}_{t}", cat='Binary'
+            for w in model.Vtask:
+                for t in model.T:
+                    model.y[(v, w,t)] = pulp.LpVariable(
+                    f"y_{v}_{w}_{t}", cat='Binary'
                 )
 
 class OptConstraints(OptRules):
     def build_all_constraints(self, model):
-        dt = self.time.get_timestep()
+        dt = float(self.time.get_timestep()[0])
 
         # ======== 1. Límite de potencia desde la red ========
         def max_grid(model, b, t):
-            if b == '632':
-                Pmax = self.grid.get_grid_limit()
+            if b == '650':
+                Pmax = float(self.grid.get_grid_limit()[0])
+                model += (model.Pgrid[(b, t)] <= Pmax
+                      ), f"limit_Pgrid_{b}_{t}"
+                model += (model.Pgrid[(b, t)] >= 0
+                      ), f"limit_Pgrid_min_{b}_{t}"
             else:
                 Pmax = 0
-            model += (model.Pgrid[b, t] <= Pmax
+                model += (model.Pgrid[(b, t)] == Pmax
                       ), f"limit_Pgrid_{b}_{t}"
-        for b in model.B:
-            for t in model.T:
-                max_grid(model, b, t)
-        print('listo')
-
+            
         # ======== 2. Dinámica del banco de baterías ========
-        for b in model.B:
-            eta_c = self.grid.get_battery_eta_c(b)
-            eta_d = self.grid.get_battery_eta_d(b)
-            for t in model.T[:-1]:
-                model += (
-                    model.Ebat[b, t+1] == model.Ebat[b, t]
-                    + eta_c * model.Pbat_c[b, t] * dt
-                    - (1 / eta_d) * model.Pbat_d[b, t] * dt
-                ), f"Ebat_dynamics_{b}_{t}"
-            model += model.Ebat[b, 0] == model.Ebat[b, model.T[-1]], f"Ebat_cyclic_{b}"
 
+        def SoC_constraint(model, b, t):
+            if b ==   self.batteries.get_node()[0]:
+                if t != model.T[-1]:
+                    model += (
+                        model.Ebat[(b, t+1)] == model.Ebat[(b, t)] + eta_c_bat * model.Pbat_c[(b, t)] * dt - (1 / eta_d_bat) * model.Pbat_d[(b, t)] * dt
+                    ), f"Ebat_dynamics_{b}_{t}"
+                model += (
+                    model.Ebat[(b, t)] <= float(self.batteries.get_SoC_max()[0])
+                ), f"Ebat_max_c_{b}_{t}"
+
+                model += (
+                    model.Ebat[(b, t)] >= float(self.batteries.get_SoC_max()[0]) * 0.2
+                ), f"Ebat_min_c_{b}_{t}"
+
+                model += (
+                    model.Pbat_c[(b, t)] <= float(self.batteries.get_Pmax_ch()[0])
+                ), f"Pbat_max_c_{b}_{t}"
+
+                model += (
+                    model.Pbat_d[(b, t)] <= float(self.batteries.get_Pmax_dis()[0])
+                ), f"Pbat_max_d_{b}_{t}"
+
+            else:
+                model += (
+                        model.Pbat_c[(b, t)] == 0
+                    ), f"Pbat_max_c_{b}_{t}"
+
+                model += (
+                        model.Pbat_d[(b, t)] == 0
+                    ), f"Pbat_max_d_{b}_{t}"
+
+
+        def bound_SoC_bat(model, b):
+            model += (
+                model.Ebat[(b, model.T[0])] == model.Ebat[(b, model.T[-1])]
+            ), f"Ebat_cyclic_{b}"
+        
         # ======== 3. Restricciones de energía en vehículos eléctricos ========
-        for v in model.V:
-            eta_c = self.trucks.get_eta_c(v)
-            eta_d = self.trucks.get_eta_d(v)
-            E_tarea = self.trucks.get_energy_per_task(v)
-            for t in model.T[:-1]:
+
+        def SoC_EV(model, v, t):
+            if t != model.T[-1]:
                 model += (
                     model.EEV[v, t+1] == model.EEV[v, t]
-                    + eta_c * model.PEV_c[v, t] * dt
-                    - (1 / eta_d) * (model.PEV_d[v, t] * dt + E_tarea * model.y[v, t])
+                    + eta_c_EV * model.PEV_c[v, t] * dt
+                    - (1 / eta_d_EV) * (model.PEV_d[v, t] * dt + pulp.lpSum(self.tasks.get_energy_per_task(v, w)* self.tasks.get_n_per_task(v, w) * model.y[(v, w,t)] for w in model.Vtask))
                 ), f"EEV_dynamics_{v}_{t}"
-            model += model.EEV[v, 0] == model.EEV[v, model.T[-1]], f"EEV_cyclic_{v}"
+            else:
+                model += model.EEV[v, model.T[0]] == model.EEV[v, model.T[-1]], f"EEV_cyclic_{v}"
+            model += (
+                model.EEV[v, t] <= float(self.trucks.get_battery_capacity(v))
+            ), f"EEV_bound_max_{v}_{t}"
+            model += (
+                model.EEV[v, t] >= float(self.trucks.get_battery_capacity(v))*0.2
+            ), f"EEV_bound_min_{v}_{t}"
+
+        def Charge_EV(model, v, t):
+                model += (
+                    model.PEV_c[v, t]   <= model.x_c[v, t] * float(self.trucks.get_charge_power(v))
+                ), f"EV_charge_power_{v}_{t}"            
+
+        def disCharge_EV(model, v, t):
+                model += (
+                    model.PEV_d[v, t]   <= model.x_d[v, t] * float(self.trucks.get_charge_power(v))
+                ), f"EV_discharge_power_{v}_{t}"       
+
 
         # ======== 4. Exclusividad de modo de operación de EV ========
-        for v in model.V:
-            for t in model.T:
+
+        def States_EV(model, v, t):
                 model += (
-                    model.x_c[v, t] + model.x_d[v, t] + model.y[v, t] <= 1
+                    model.x_c[v, t] + model.x_d[v, t] + 0.5 *pulp.lpSum(model.y[v, w, t] for w in model.Vtask) <= 1
                 ), f"EV_mode_exclusivity_{v}_{t}"
 
+
         # ======== 5. Número de tareas por EV (mínimo y máximo) ========
-        for v in model.V:
-            min_tasks = self.trucks.get_min_tasks(v)
-            max_tasks = self.trucks.get_max_tasks(v)
+        def Bound_task(model, v, w):
             model += (
-                pulp.lpSum(model.y[v, t] for t in model.T) >= min_tasks
-            ), f"min_tasks_{v}"
+                pulp.lpSum(model.y[v,w ,t] for t in model.T) >= 6 #self.tasks.get_min_tasks(v, w)
+            ), f"min_tasks_{v}_{w}"
             model += (
-                pulp.lpSum(model.y[v, t] for t in model.T) <= max_tasks
-            ), f"max_tasks_{v}"
+                pulp.lpSum(model.y[v, w, t] for t in model.T) <= 10 #self.tasks.get_max_tasks(v, w)
+            ), f"max_tasks_{v}_{w}"
+
 
         # ======== 6. Límite de generación diésel por nodo ========
-        for b in model.B:
-            PDmin, PDmax = self.conv_gen.get_limit(b)
-            for t in model.T:
-                model += model.PD[b, t] >= PDmin, f"PD_min_{b}_{t}"
+
+        def diesel_limit_gen(model, b, t):
+            if b in self.conv_gen.get_nodes() :
+                model += model.PD[b, t] >= 0, f"PD_min_{b}_{t}"
                 model += model.PD[b, t] <= PDmax, f"PD_max_{b}_{t}"
+            else:
+                model += model.PD[b, t] == 0, f"PD_min_{b}_{t}"
+
 
         # ======== 7. Límite de generación PV por nodo ========
-        for b in model.B:
-            for t in model.T:
-                PVmax = self.pv.get_pv_limit(b, t)
+        def PV_max_gen(model, b, t):
+            if b in self.pv.get_nodes() :
+                PVmax = self.pv.get_pv_limit(t)    
                 model += model.PPV[b, t] <= PVmax, f"PPV_limit_{b}_{t}"
+            else:
+                model += model.PPV[b, t] == 0, f"PPV_limit_{b}_{t}"
 
 
         # ======== 8. Balance nodal de potencia activa ========
-        for b in model.B:
-            for t in model.T:
+        def Balance_nodal(model, b, t):
                 # Vehículos en b
                 EVs_b = model.Vb.get(b, [])
-                
+
+                f_in = pulp.lpSum(model.f[l, t] for l in model.Lin[b]) if b in model.Lin else 0
+                f_out = pulp.lpSum(model.f[l, t] for l in model.Lout[b]) if b in model.Lout else 0
                 lhs = (
-                    pulp.lpSum(model.PEV_d[v, t] + model.PEV_c[v, t] for v in EVs_b)
+                    pulp.lpSum(model.PEV_d[v, t] for v in EVs_b)
                     + model.Pbat_d[b, t]
                     + model.PPV[b, t]
                     + model.PD[b, t]
-                    + pulp.lpSum(model.f[l, t] for l in model.Lin[b])
+                    + model.Pgrid[b, t]
+                    + f_in
                 )
+
                 rhs = (
                     model.Pbat_c[b, t]
-                    + model.Pgrid[b, t]
-                    + self.grid.get_demand(b, t)
-                    + pulp.lpSum(model.f[l, t] for l in model.Lout[b])
+                    + pulp.lpSum(model.PEV_c[v, t] for v in EVs_b)
+                    + 2#self.grid.get_demand(b, t)   #FALTA AGRAGAR DEMANDAS
+                    + f_out
                 )
 
                 model += (lhs == rhs), f"balance_nodal_{b}_{t}"
@@ -259,22 +313,56 @@ class OptConstraints(OptRules):
 
 
         # ======== 9. Flujo de potencia activa por línea ========
-        for l in model.L:
+        def power_flow(model, l):
             i = model.i[l]
             j = model.j[l]
             x = self.grid.get_reactance(l)
-
             for t in model.T:
                 model += (
                     model.f[l, t] == (1 / x) * (model.theta[i, t] - model.theta[j, t])
                 ), f"flujo_dc_{l}_{t}"
 
         # ======== 10. Límite de flujo por línea ========
-        for l in model.L:
+        def flow_limit(model, l):
             fmax = self.grid.get_flow_limit(l)
             for t in model.T:
                 model += model.f[l, t] <= fmax, f"flujo_max_{l}_{t}"
                 model += model.f[l, t] >= -fmax, f"flujo_min_{l}_{t}"
+
+
+        eta_c_bat = float(self.batteries.get_battery_eta_c()[0])
+        eta_d_bat = float(self.batteries.get_battery_eta_d()[0])
+        
+        eta_c_EV = float(self.trucks.get_eta_c()[0])
+        eta_d_EV = float(self.trucks.get_eta_d()[0])
+
+        PDmin, PDmax = self.conv_gen.get_power()
+
+        for b in model.B:
+            bound_SoC_bat(model, b)
+            for t in model.T:
+                max_grid(model, b, t)
+                SoC_constraint(model, b, t)
+                diesel_limit_gen(model, b, t)
+                PV_max_gen(model, b, t)
+                Balance_nodal(model, b, t)
+
+        for v in model.V:
+            for t in model.T:
+                SoC_EV(model, v, t)
+                States_EV(model, v, t)
+                Charge_EV(model, v, t)
+                disCharge_EV(model, v, t)
+
+        for v in model.V:
+            for w in model.Vtask:
+                Bound_task(model, v, w)
+        
+        for l in model.L:
+            power_flow(model, l)
+            flow_limit(model, l)
+
+        print('All constraints have been successfully created.')
 
 
 
@@ -285,11 +373,14 @@ class OptObjective(OptRules):
         Define la función objetivo para el caso conectado a la red:
         Minimizar el costo de operación de energía desde la red y generación diésel.
         """
-        dt = self.time.get_timestep()
-
+        dt = float(self.time.get_timestep()[0])
         model += pulp.lpSum(
-            self.grid.get_cost_grid(b, t) * model.Pgrid[b, t] * dt +
-            self.conv_gen.get_cost_diesel(b, t) * model.PD[b, t] * dt
+            self.time.get_fix_cost(t) * model.Pgrid[b, t] * dt +
+            self.conv_gen.get_cost_diesel() * model.PD[b, t] * dt
             for b in model.B
             for t in model.T
         ), "Total_Operation_Cost"
+
+        print('Objective function has been defined successfully.')
+
+

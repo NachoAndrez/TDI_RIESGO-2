@@ -3,8 +3,8 @@ import vehiculos.EV as EV
 
 class Task:
     def __init__(self):
-        self.archivo_min = 'data/output_opt.csv'
-        self.archivo_max = 'data/output_opt.csv'
+        self.archivo_min = 'data/output_opt_min.csv'
+        self.archivo_max = 'data/output_opt_max.csv'
 
     def get_task(self, archivo):
         return reader.read_csv(archivo)
@@ -32,5 +32,41 @@ class Task:
         return task_max
     
     def get_task_min_per_EV(self, keys):
-        task_max = self.get_task_per_EV(self.archivo_min, keys).drop(columns=['vehicle_name'])
-        return task_max
+        task_min = self.get_task_per_EV(self.archivo_min, keys).drop(columns=['vehicle_name'])
+        return task_min
+    
+    def get_energy_per_task(self, EV, point):
+        summary= self.get_summary_task(self.archivo_min)
+        energia = summary[summary['vehicle_name'] == EV].reset_index(drop=True)
+        energia = energia[energia['extraction_point'] == point].reset_index(drop=True)
+        energy_per_taks = list(energia['energy'])
+        return energy_per_taks[0]
+    
+    def get_n_per_task(self, EV, point):
+        summary= self.get_summary_task(self.archivo_min)
+        n_trips = summary[summary['vehicle_name'] == EV].reset_index(drop=True)
+        n_trips = n_trips[n_trips['extraction_point'] == point].reset_index(drop=True)
+        n_trips_per_taks = list(n_trips['n_trips'])
+        return n_trips_per_taks[0]
+    
+    def get_min_tasks(self, EV, point):
+        summary= self.get_summary_task(self.archivo_min)
+        n_task = summary[summary['vehicle_name'] == EV].reset_index(drop=True)
+        n_task = n_task[n_task['extraction_point'] == point].reset_index(drop=True)
+        n_per_taks = list(n_task['n_tasks'])
+        return n_per_taks[0]
+    
+    def get_max_tasks(self, EV, point):
+        summary= self.get_summary_task(self.archivo_max)
+        n_task = summary[summary['vehicle_name'] == EV].reset_index(drop=True)
+        n_task = n_task[n_task['extraction_point'] == point].reset_index(drop=True)
+        n_per_taks = list(n_task['n_tasks'])
+        return n_per_taks[0]
+    
+    def get_list_min_per_EV(self, keys):
+        task_min = self.get_task_per_EV(self.archivo_min, keys).drop(columns=['vehicle_name'])
+        return task_min['extraction_point']
+
+    def get_list_max_per_EV(self, keys):
+        task_max = self.get_task_per_EV(self.archivo_max, keys).drop(columns=['vehicle_name'])
+        return task_max['extraction_point']
