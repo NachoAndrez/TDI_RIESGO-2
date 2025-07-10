@@ -96,151 +96,59 @@ Total_Operation_Cost: 0.1944173 PD_611_1 + 0.1944173 PD_611_10
  + 0.1944173 PD_692_22 + 0.1944173 PD_692_23 + 0.1944173 PD_692_24
  + 0.1944173 PD_692_3 + 0.1944173 PD_692_4 + 0.1944173 PD_692_5
  + 0.1944173 PD_692_6 + 0.1944173 PD_692_7 + 0.1944173 PD_692_8
- + 0.1944173 PD_692_9 + 0.0541466666667 Pgrid_611_1
- + 0.0541466666667 Pgrid_611_10 + 0.0541466666667 Pgrid_611_11
- + 0.0541466666667 Pgrid_611_12 + 0.0541466666667 Pgrid_611_13
- + 0.0541466666667 Pgrid_611_14 + 0.0541466666667 Pgrid_611_15
- + 0.0541466666667 Pgrid_611_16 + 0.0541466666667 Pgrid_611_17
- + 0.0541466666667 Pgrid_611_18 + 0.0541466666667 Pgrid_611_19
- + 0.0541466666667 Pgrid_611_2 + 0.0541466666667 Pgrid_611_20
- + 0.0541466666667 Pgrid_611_21 + 0.0541466666667 Pgrid_611_22
- + 0.0541466666667 Pgrid_611_23 + 0.0541466666667 Pgrid_611_24
- + 0.0541466666667 Pgrid_611_3 + 0.0541466666667 Pgrid_611_4
- + 0.0541466666667 Pgrid_611_5 + 0.0541466666667 Pgrid_611_6
- + 0.0541466666667 Pgrid_611_7 + 0.0541466666667 Pgrid_611_8
- + 0.0541466666667 Pgrid_611_9 + 0.0541466666667 Pgrid_632_1
- + 0.0541466666667 Pgrid_632_10 + 0.0541466666667 Pgrid_632_11
- + 0.0541466666667 Pgrid_632_12 + 0.0541466666667 Pgrid_632_13
- + 0.0541466666667 Pgrid_632_14 + 0.0541466666667 Pgrid_632_15
- + 0.0541466666667 Pgrid_632_16 + 0.0541466666667 Pgrid_632_17
- + 0.0541466666667 Pgrid_632_18 + 0.0541466666667 Pgrid_632_19
- + 0.0541466666667 Pgrid_632_2 + 0.0541466666667 Pgrid_632_20
- + 0.0541466666667 Pgrid_632_21 + 0.0541466666667 Pgrid_632_22
- + 0.0541466666667 Pgrid_632_23 + 0.0541466666667 Pgrid_632_24
- + 0.0541466666667 Pgrid_632_3 + 0.0541466666667 Pgrid_632_4
- + 0.0541466666667 Pgrid_632_5 + 0.0541466666667 Pgrid_632_6
- + 0.0541466666667 Pgrid_632_7 + 0.0541466666667 Pgrid_632_8
- + 0.0541466666667 Pgrid_632_9 + 0.0541466666667 Pgrid_633_1
- + 0.0541466666667 Pgrid_633_10 + 0.0541466666667 Pgrid_633_11
- + 0.0541466666667 Pgrid_633_12 + 0.0541466666667 Pgrid_633_13
- + 0.0541466666667 Pgrid_633_14 + 0.0541466666667 Pgrid_633_15
- + 0.0541466666667 Pgrid_633_16 + 0.0541466666667 Pgrid_633_17
- + 0.0541466666667 Pgrid_633_18 + 0.0541466666667 Pgrid_633_19
- + 0.0541466666667 Pgrid_633_2 + 0.0541466666667 Pgrid_633_20
- + 0.0541466666667 Pgrid_633_21 + 0.0541466666667 Pgrid_633_22
- + 0.0541466666667 Pgrid_633_23 + 0.0541466666667 Pgrid_633_24
- + 0.0541466666667 Pgrid_633_3 + 0.0541466666667 Pgrid_633_4
- + 0.0541466666667 Pgrid_633_5 + 0.0541466666667 Pgrid_633_6
- + 0.0541466666667 Pgrid_633_7 + 0.0541466666667 Pgrid_633_8
- + 0.0541466666667 Pgrid_633_9 + 0.0541466666667 Pgrid_634_1
- + 0.0541466666667 Pgrid_634_10 + 0.0541466666667 Pgrid_634_11
- + 0.0541466666667 Pgrid_634_12 + 0.0541466666667 Pgrid_634_13
- + 0.0541466666667 Pgrid_634_14 + 0.0541466666667 Pgrid_634_15
- + 0.0541466666667 Pgrid_634_16 + 0.0541466666667 Pgrid_634_17
- + 0.0541466666667 Pgrid_634_18 + 0.0541466666667 Pgrid_634_19
- + 0.0541466666667 Pgrid_634_2 + 0.0541466666667 Pgrid_634_20
- + 0.0541466666667 Pgrid_634_21 + 0.0541466666667 Pgrid_634_22
- + 0.0541466666667 Pgrid_634_23 + 0.0541466666667 Pgrid_634_24
- + 0.0541466666667 Pgrid_634_3 + 0.0541466666667 Pgrid_634_4
- + 0.0541466666667 Pgrid_634_5 + 0.0541466666667 Pgrid_634_6
- + 0.0541466666667 Pgrid_634_7 + 0.0541466666667 Pgrid_634_8
- + 0.0541466666667 Pgrid_634_9 + 0.0541466666667 Pgrid_645_1
- + 0.0541466666667 Pgrid_645_10 + 0.0541466666667 Pgrid_645_11
- + 0.0541466666667 Pgrid_645_12 + 0.0541466666667 Pgrid_645_13
- + 0.0541466666667 Pgrid_645_14 + 0.0541466666667 Pgrid_645_15
- + 0.0541466666667 Pgrid_645_16 + 0.0541466666667 Pgrid_645_17
- + 0.0541466666667 Pgrid_645_18 + 0.0541466666667 Pgrid_645_19
- + 0.0541466666667 Pgrid_645_2 + 0.0541466666667 Pgrid_645_20
- + 0.0541466666667 Pgrid_645_21 + 0.0541466666667 Pgrid_645_22
- + 0.0541466666667 Pgrid_645_23 + 0.0541466666667 Pgrid_645_24
- + 0.0541466666667 Pgrid_645_3 + 0.0541466666667 Pgrid_645_4
- + 0.0541466666667 Pgrid_645_5 + 0.0541466666667 Pgrid_645_6
- + 0.0541466666667 Pgrid_645_7 + 0.0541466666667 Pgrid_645_8
- + 0.0541466666667 Pgrid_645_9 + 0.0541466666667 Pgrid_646_1
- + 0.0541466666667 Pgrid_646_10 + 0.0541466666667 Pgrid_646_11
- + 0.0541466666667 Pgrid_646_12 + 0.0541466666667 Pgrid_646_13
- + 0.0541466666667 Pgrid_646_14 + 0.0541466666667 Pgrid_646_15
- + 0.0541466666667 Pgrid_646_16 + 0.0541466666667 Pgrid_646_17
- + 0.0541466666667 Pgrid_646_18 + 0.0541466666667 Pgrid_646_19
- + 0.0541466666667 Pgrid_646_2 + 0.0541466666667 Pgrid_646_20
- + 0.0541466666667 Pgrid_646_21 + 0.0541466666667 Pgrid_646_22
- + 0.0541466666667 Pgrid_646_23 + 0.0541466666667 Pgrid_646_24
- + 0.0541466666667 Pgrid_646_3 + 0.0541466666667 Pgrid_646_4
- + 0.0541466666667 Pgrid_646_5 + 0.0541466666667 Pgrid_646_6
- + 0.0541466666667 Pgrid_646_7 + 0.0541466666667 Pgrid_646_8
- + 0.0541466666667 Pgrid_646_9 + 0.0541466666667 Pgrid_650_1
- + 0.0541466666667 Pgrid_650_10 + 0.0541466666667 Pgrid_650_11
- + 0.0541466666667 Pgrid_650_12 + 0.0541466666667 Pgrid_650_13
- + 0.0541466666667 Pgrid_650_14 + 0.0541466666667 Pgrid_650_15
- + 0.0541466666667 Pgrid_650_16 + 0.0541466666667 Pgrid_650_17
- + 0.0541466666667 Pgrid_650_18 + 0.0541466666667 Pgrid_650_19
- + 0.0541466666667 Pgrid_650_2 + 0.0541466666667 Pgrid_650_20
- + 0.0541466666667 Pgrid_650_21 + 0.0541466666667 Pgrid_650_22
- + 0.0541466666667 Pgrid_650_23 + 0.0541466666667 Pgrid_650_24
- + 0.0541466666667 Pgrid_650_3 + 0.0541466666667 Pgrid_650_4
- + 0.0541466666667 Pgrid_650_5 + 0.0541466666667 Pgrid_650_6
- + 0.0541466666667 Pgrid_650_7 + 0.0541466666667 Pgrid_650_8
- + 0.0541466666667 Pgrid_650_9 + 0.0541466666667 Pgrid_670_1
- + 0.0541466666667 Pgrid_670_10 + 0.0541466666667 Pgrid_670_11
- + 0.0541466666667 Pgrid_670_12 + 0.0541466666667 Pgrid_670_13
- + 0.0541466666667 Pgrid_670_14 + 0.0541466666667 Pgrid_670_15
- + 0.0541466666667 Pgrid_670_16 + 0.0541466666667 Pgrid_670_17
- + 0.0541466666667 Pgrid_670_18 + 0.0541466666667 Pgrid_670_19
- + 0.0541466666667 Pgrid_670_2 + 0.0541466666667 Pgrid_670_20
- + 0.0541466666667 Pgrid_670_21 + 0.0541466666667 Pgrid_670_22
- + 0.0541466666667 Pgrid_670_23 + 0.0541466666667 Pgrid_670_24
- + 0.0541466666667 Pgrid_670_3 + 0.0541466666667 Pgrid_670_4
- + 0.0541466666667 Pgrid_670_5 + 0.0541466666667 Pgrid_670_6
- + 0.0541466666667 Pgrid_670_7 + 0.0541466666667 Pgrid_670_8
- + 0.0541466666667 Pgrid_670_9 + 0.0541466666667 Pgrid_671_1
- + 0.0541466666667 Pgrid_671_10 + 0.0541466666667 Pgrid_671_11
- + 0.0541466666667 Pgrid_671_12 + 0.0541466666667 Pgrid_671_13
- + 0.0541466666667 Pgrid_671_14 + 0.0541466666667 Pgrid_671_15
- + 0.0541466666667 Pgrid_671_16 + 0.0541466666667 Pgrid_671_17
- + 0.0541466666667 Pgrid_671_18 + 0.0541466666667 Pgrid_671_19
- + 0.0541466666667 Pgrid_671_2 + 0.0541466666667 Pgrid_671_20
- + 0.0541466666667 Pgrid_671_21 + 0.0541466666667 Pgrid_671_22
- + 0.0541466666667 Pgrid_671_23 + 0.0541466666667 Pgrid_671_24
- + 0.0541466666667 Pgrid_671_3 + 0.0541466666667 Pgrid_671_4
- + 0.0541466666667 Pgrid_671_5 + 0.0541466666667 Pgrid_671_6
- + 0.0541466666667 Pgrid_671_7 + 0.0541466666667 Pgrid_671_8
- + 0.0541466666667 Pgrid_671_9 + 0.0541466666667 Pgrid_675_1
- + 0.0541466666667 Pgrid_675_10 + 0.0541466666667 Pgrid_675_11
- + 0.0541466666667 Pgrid_675_12 + 0.0541466666667 Pgrid_675_13
- + 0.0541466666667 Pgrid_675_14 + 0.0541466666667 Pgrid_675_15
- + 0.0541466666667 Pgrid_675_16 + 0.0541466666667 Pgrid_675_17
- + 0.0541466666667 Pgrid_675_18 + 0.0541466666667 Pgrid_675_19
- + 0.0541466666667 Pgrid_675_2 + 0.0541466666667 Pgrid_675_20
- + 0.0541466666667 Pgrid_675_21 + 0.0541466666667 Pgrid_675_22
- + 0.0541466666667 Pgrid_675_23 + 0.0541466666667 Pgrid_675_24
- + 0.0541466666667 Pgrid_675_3 + 0.0541466666667 Pgrid_675_4
- + 0.0541466666667 Pgrid_675_5 + 0.0541466666667 Pgrid_675_6
- + 0.0541466666667 Pgrid_675_7 + 0.0541466666667 Pgrid_675_8
- + 0.0541466666667 Pgrid_675_9 + 0.0541466666667 Pgrid_684_1
- + 0.0541466666667 Pgrid_684_10 + 0.0541466666667 Pgrid_684_11
- + 0.0541466666667 Pgrid_684_12 + 0.0541466666667 Pgrid_684_13
- + 0.0541466666667 Pgrid_684_14 + 0.0541466666667 Pgrid_684_15
- + 0.0541466666667 Pgrid_684_16 + 0.0541466666667 Pgrid_684_17
- + 0.0541466666667 Pgrid_684_18 + 0.0541466666667 Pgrid_684_19
- + 0.0541466666667 Pgrid_684_2 + 0.0541466666667 Pgrid_684_20
- + 0.0541466666667 Pgrid_684_21 + 0.0541466666667 Pgrid_684_22
- + 0.0541466666667 Pgrid_684_23 + 0.0541466666667 Pgrid_684_24
- + 0.0541466666667 Pgrid_684_3 + 0.0541466666667 Pgrid_684_4
- + 0.0541466666667 Pgrid_684_5 + 0.0541466666667 Pgrid_684_6
- + 0.0541466666667 Pgrid_684_7 + 0.0541466666667 Pgrid_684_8
- + 0.0541466666667 Pgrid_684_9 + 0.0541466666667 Pgrid_692_1
- + 0.0541466666667 Pgrid_692_10 + 0.0541466666667 Pgrid_692_11
- + 0.0541466666667 Pgrid_692_12 + 0.0541466666667 Pgrid_692_13
- + 0.0541466666667 Pgrid_692_14 + 0.0541466666667 Pgrid_692_15
- + 0.0541466666667 Pgrid_692_16 + 0.0541466666667 Pgrid_692_17
- + 0.0541466666667 Pgrid_692_18 + 0.0541466666667 Pgrid_692_19
- + 0.0541466666667 Pgrid_692_2 + 0.0541466666667 Pgrid_692_20
- + 0.0541466666667 Pgrid_692_21 + 0.0541466666667 Pgrid_692_22
- + 0.0541466666667 Pgrid_692_23 + 0.0541466666667 Pgrid_692_24
- + 0.0541466666667 Pgrid_692_3 + 0.0541466666667 Pgrid_692_4
- + 0.0541466666667 Pgrid_692_5 + 0.0541466666667 Pgrid_692_6
- + 0.0541466666667 Pgrid_692_7 + 0.0541466666667 Pgrid_692_8
- + 0.0541466666667 Pgrid_692_9
+ + 0.1944173 PD_692_9 + 0.10785 Pgrid_611_1 + 0.01974 Pgrid_611_19
+ + 0.10663 Pgrid_611_2 + 0.11595 Pgrid_611_20 + 0.11595 Pgrid_611_21
+ + 0.11367 Pgrid_611_22 + 0.11367 Pgrid_611_23 + 0.10032 Pgrid_611_24
+ + 0.09363 Pgrid_611_3 + 0.10817 Pgrid_611_4 + 0.10905 Pgrid_611_5
+ + 0.10905 Pgrid_611_6 + 0.08584 Pgrid_611_7 + 0.10785 Pgrid_632_1
+ + 0.01974 Pgrid_632_19 + 0.10663 Pgrid_632_2 + 0.11595 Pgrid_632_20
+ + 0.11595 Pgrid_632_21 + 0.11367 Pgrid_632_22 + 0.11367 Pgrid_632_23
+ + 0.10032 Pgrid_632_24 + 0.09363 Pgrid_632_3 + 0.10817 Pgrid_632_4
+ + 0.10905 Pgrid_632_5 + 0.10905 Pgrid_632_6 + 0.08584 Pgrid_632_7
+ + 0.10785 Pgrid_633_1 + 0.01974 Pgrid_633_19 + 0.10663 Pgrid_633_2
+ + 0.11595 Pgrid_633_20 + 0.11595 Pgrid_633_21 + 0.11367 Pgrid_633_22
+ + 0.11367 Pgrid_633_23 + 0.10032 Pgrid_633_24 + 0.09363 Pgrid_633_3
+ + 0.10817 Pgrid_633_4 + 0.10905 Pgrid_633_5 + 0.10905 Pgrid_633_6
+ + 0.08584 Pgrid_633_7 + 0.10785 Pgrid_634_1 + 0.01974 Pgrid_634_19
+ + 0.10663 Pgrid_634_2 + 0.11595 Pgrid_634_20 + 0.11595 Pgrid_634_21
+ + 0.11367 Pgrid_634_22 + 0.11367 Pgrid_634_23 + 0.10032 Pgrid_634_24
+ + 0.09363 Pgrid_634_3 + 0.10817 Pgrid_634_4 + 0.10905 Pgrid_634_5
+ + 0.10905 Pgrid_634_6 + 0.08584 Pgrid_634_7 + 0.10785 Pgrid_645_1
+ + 0.01974 Pgrid_645_19 + 0.10663 Pgrid_645_2 + 0.11595 Pgrid_645_20
+ + 0.11595 Pgrid_645_21 + 0.11367 Pgrid_645_22 + 0.11367 Pgrid_645_23
+ + 0.10032 Pgrid_645_24 + 0.09363 Pgrid_645_3 + 0.10817 Pgrid_645_4
+ + 0.10905 Pgrid_645_5 + 0.10905 Pgrid_645_6 + 0.08584 Pgrid_645_7
+ + 0.10785 Pgrid_646_1 + 0.01974 Pgrid_646_19 + 0.10663 Pgrid_646_2
+ + 0.11595 Pgrid_646_20 + 0.11595 Pgrid_646_21 + 0.11367 Pgrid_646_22
+ + 0.11367 Pgrid_646_23 + 0.10032 Pgrid_646_24 + 0.09363 Pgrid_646_3
+ + 0.10817 Pgrid_646_4 + 0.10905 Pgrid_646_5 + 0.10905 Pgrid_646_6
+ + 0.08584 Pgrid_646_7 + 0.10785 Pgrid_650_1 + 0.01974 Pgrid_650_19
+ + 0.10663 Pgrid_650_2 + 0.11595 Pgrid_650_20 + 0.11595 Pgrid_650_21
+ + 0.11367 Pgrid_650_22 + 0.11367 Pgrid_650_23 + 0.10032 Pgrid_650_24
+ + 0.09363 Pgrid_650_3 + 0.10817 Pgrid_650_4 + 0.10905 Pgrid_650_5
+ + 0.10905 Pgrid_650_6 + 0.08584 Pgrid_650_7 + 0.10785 Pgrid_670_1
+ + 0.01974 Pgrid_670_19 + 0.10663 Pgrid_670_2 + 0.11595 Pgrid_670_20
+ + 0.11595 Pgrid_670_21 + 0.11367 Pgrid_670_22 + 0.11367 Pgrid_670_23
+ + 0.10032 Pgrid_670_24 + 0.09363 Pgrid_670_3 + 0.10817 Pgrid_670_4
+ + 0.10905 Pgrid_670_5 + 0.10905 Pgrid_670_6 + 0.08584 Pgrid_670_7
+ + 0.10785 Pgrid_671_1 + 0.01974 Pgrid_671_19 + 0.10663 Pgrid_671_2
+ + 0.11595 Pgrid_671_20 + 0.11595 Pgrid_671_21 + 0.11367 Pgrid_671_22
+ + 0.11367 Pgrid_671_23 + 0.10032 Pgrid_671_24 + 0.09363 Pgrid_671_3
+ + 0.10817 Pgrid_671_4 + 0.10905 Pgrid_671_5 + 0.10905 Pgrid_671_6
+ + 0.08584 Pgrid_671_7 + 0.10785 Pgrid_675_1 + 0.01974 Pgrid_675_19
+ + 0.10663 Pgrid_675_2 + 0.11595 Pgrid_675_20 + 0.11595 Pgrid_675_21
+ + 0.11367 Pgrid_675_22 + 0.11367 Pgrid_675_23 + 0.10032 Pgrid_675_24
+ + 0.09363 Pgrid_675_3 + 0.10817 Pgrid_675_4 + 0.10905 Pgrid_675_5
+ + 0.10905 Pgrid_675_6 + 0.08584 Pgrid_675_7 + 0.10785 Pgrid_684_1
+ + 0.01974 Pgrid_684_19 + 0.10663 Pgrid_684_2 + 0.11595 Pgrid_684_20
+ + 0.11595 Pgrid_684_21 + 0.11367 Pgrid_684_22 + 0.11367 Pgrid_684_23
+ + 0.10032 Pgrid_684_24 + 0.09363 Pgrid_684_3 + 0.10817 Pgrid_684_4
+ + 0.10905 Pgrid_684_5 + 0.10905 Pgrid_684_6 + 0.08584 Pgrid_684_7
+ + 0.10785 Pgrid_692_1 + 0.01974 Pgrid_692_19 + 0.10663 Pgrid_692_2
+ + 0.11595 Pgrid_692_20 + 0.11595 Pgrid_692_21 + 0.11367 Pgrid_692_22
+ + 0.11367 Pgrid_692_23 + 0.10032 Pgrid_692_24 + 0.09363 Pgrid_692_3
+ + 0.10817 Pgrid_692_4 + 0.10905 Pgrid_692_5 + 0.10905 Pgrid_692_6
+ + 0.08584 Pgrid_692_7
 Subject To
 EEV_bound_max_MT42SG_01_1: EEV_MT42SG_01_1 <= 375
 EEV_bound_max_MT42SG_01_10: EEV_MT42SG_01_10 <= 375
@@ -1542,100 +1450,18 @@ Ebat_cyclic_671: Ebat_671_1 - Ebat_671_24 = 0
 Ebat_cyclic_675: Ebat_675_1 - Ebat_675_24 = 0
 Ebat_cyclic_684: Ebat_684_1 - Ebat_684_24 = 0
 Ebat_cyclic_692: Ebat_692_1 - Ebat_692_24 = 0
-Ebat_dynamics_684_1: - Ebat_684_1 + Ebat_684_2 - 0.99 Pbat_c_684_1
- + 1.0101010101 Pbat_d_684_1 = 0
-Ebat_dynamics_684_10: - Ebat_684_10 + Ebat_684_11 - 0.99 Pbat_c_684_10
- + 1.0101010101 Pbat_d_684_10 = 0
-Ebat_dynamics_684_11: - Ebat_684_11 + Ebat_684_12 - 0.99 Pbat_c_684_11
- + 1.0101010101 Pbat_d_684_11 = 0
-Ebat_dynamics_684_12: - Ebat_684_12 + Ebat_684_13 - 0.99 Pbat_c_684_12
- + 1.0101010101 Pbat_d_684_12 = 0
-Ebat_dynamics_684_13: - Ebat_684_13 + Ebat_684_14 - 0.99 Pbat_c_684_13
- + 1.0101010101 Pbat_d_684_13 = 0
-Ebat_dynamics_684_14: - Ebat_684_14 + Ebat_684_15 - 0.99 Pbat_c_684_14
- + 1.0101010101 Pbat_d_684_14 = 0
-Ebat_dynamics_684_15: - Ebat_684_15 + Ebat_684_16 - 0.99 Pbat_c_684_15
- + 1.0101010101 Pbat_d_684_15 = 0
-Ebat_dynamics_684_16: - Ebat_684_16 + Ebat_684_17 - 0.99 Pbat_c_684_16
- + 1.0101010101 Pbat_d_684_16 = 0
-Ebat_dynamics_684_17: - Ebat_684_17 + Ebat_684_18 - 0.99 Pbat_c_684_17
- + 1.0101010101 Pbat_d_684_17 = 0
-Ebat_dynamics_684_18: - Ebat_684_18 + Ebat_684_19 - 0.99 Pbat_c_684_18
- + 1.0101010101 Pbat_d_684_18 = 0
-Ebat_dynamics_684_19: - Ebat_684_19 + Ebat_684_20 - 0.99 Pbat_c_684_19
- + 1.0101010101 Pbat_d_684_19 = 0
-Ebat_dynamics_684_2: - Ebat_684_2 + Ebat_684_3 - 0.99 Pbat_c_684_2
- + 1.0101010101 Pbat_d_684_2 = 0
-Ebat_dynamics_684_20: - Ebat_684_20 + Ebat_684_21 - 0.99 Pbat_c_684_20
- + 1.0101010101 Pbat_d_684_20 = 0
-Ebat_dynamics_684_21: - Ebat_684_21 + Ebat_684_22 - 0.99 Pbat_c_684_21
- + 1.0101010101 Pbat_d_684_21 = 0
-Ebat_dynamics_684_22: - Ebat_684_22 + Ebat_684_23 - 0.99 Pbat_c_684_22
- + 1.0101010101 Pbat_d_684_22 = 0
-Ebat_dynamics_684_23: - Ebat_684_23 + Ebat_684_24 - 0.99 Pbat_c_684_23
- + 1.0101010101 Pbat_d_684_23 = 0
-Ebat_dynamics_684_3: - Ebat_684_3 + Ebat_684_4 - 0.99 Pbat_c_684_3
- + 1.0101010101 Pbat_d_684_3 = 0
-Ebat_dynamics_684_4: - Ebat_684_4 + Ebat_684_5 - 0.99 Pbat_c_684_4
- + 1.0101010101 Pbat_d_684_4 = 0
-Ebat_dynamics_684_5: - Ebat_684_5 + Ebat_684_6 - 0.99 Pbat_c_684_5
- + 1.0101010101 Pbat_d_684_5 = 0
-Ebat_dynamics_684_6: - Ebat_684_6 + Ebat_684_7 - 0.99 Pbat_c_684_6
- + 1.0101010101 Pbat_d_684_6 = 0
-Ebat_dynamics_684_7: - Ebat_684_7 + Ebat_684_8 - 0.99 Pbat_c_684_7
- + 1.0101010101 Pbat_d_684_7 = 0
-Ebat_dynamics_684_8: - Ebat_684_8 + Ebat_684_9 - 0.99 Pbat_c_684_8
- + 1.0101010101 Pbat_d_684_8 = 0
-Ebat_dynamics_684_9: Ebat_684_10 - Ebat_684_9 - 0.99 Pbat_c_684_9
- + 1.0101010101 Pbat_d_684_9 = 0
-Ebat_max_c_684_1: Ebat_684_1 <= 1075.5
-Ebat_max_c_684_10: Ebat_684_10 <= 1075.5
-Ebat_max_c_684_11: Ebat_684_11 <= 1075.5
-Ebat_max_c_684_12: Ebat_684_12 <= 1075.5
-Ebat_max_c_684_13: Ebat_684_13 <= 1075.5
-Ebat_max_c_684_14: Ebat_684_14 <= 1075.5
-Ebat_max_c_684_15: Ebat_684_15 <= 1075.5
-Ebat_max_c_684_16: Ebat_684_16 <= 1075.5
-Ebat_max_c_684_17: Ebat_684_17 <= 1075.5
-Ebat_max_c_684_18: Ebat_684_18 <= 1075.5
-Ebat_max_c_684_19: Ebat_684_19 <= 1075.5
-Ebat_max_c_684_2: Ebat_684_2 <= 1075.5
-Ebat_max_c_684_20: Ebat_684_20 <= 1075.5
-Ebat_max_c_684_21: Ebat_684_21 <= 1075.5
-Ebat_max_c_684_22: Ebat_684_22 <= 1075.5
-Ebat_max_c_684_23: Ebat_684_23 <= 1075.5
-Ebat_max_c_684_24: Ebat_684_24 <= 1075.5
-Ebat_max_c_684_3: Ebat_684_3 <= 1075.5
-Ebat_max_c_684_4: Ebat_684_4 <= 1075.5
-Ebat_max_c_684_5: Ebat_684_5 <= 1075.5
-Ebat_max_c_684_6: Ebat_684_6 <= 1075.5
-Ebat_max_c_684_7: Ebat_684_7 <= 1075.5
-Ebat_max_c_684_8: Ebat_684_8 <= 1075.5
-Ebat_max_c_684_9: Ebat_684_9 <= 1075.5
-Ebat_min_c_684_1: Ebat_684_1 >= 215.1
-Ebat_min_c_684_10: Ebat_684_10 >= 215.1
-Ebat_min_c_684_11: Ebat_684_11 >= 215.1
-Ebat_min_c_684_12: Ebat_684_12 >= 215.1
-Ebat_min_c_684_13: Ebat_684_13 >= 215.1
-Ebat_min_c_684_14: Ebat_684_14 >= 215.1
-Ebat_min_c_684_15: Ebat_684_15 >= 215.1
-Ebat_min_c_684_16: Ebat_684_16 >= 215.1
-Ebat_min_c_684_17: Ebat_684_17 >= 215.1
-Ebat_min_c_684_18: Ebat_684_18 >= 215.1
-Ebat_min_c_684_19: Ebat_684_19 >= 215.1
-Ebat_min_c_684_2: Ebat_684_2 >= 215.1
-Ebat_min_c_684_20: Ebat_684_20 >= 215.1
-Ebat_min_c_684_21: Ebat_684_21 >= 215.1
-Ebat_min_c_684_22: Ebat_684_22 >= 215.1
-Ebat_min_c_684_23: Ebat_684_23 >= 215.1
-Ebat_min_c_684_24: Ebat_684_24 >= 215.1
-Ebat_min_c_684_3: Ebat_684_3 >= 215.1
-Ebat_min_c_684_4: Ebat_684_4 >= 215.1
-Ebat_min_c_684_5: Ebat_684_5 >= 215.1
-Ebat_min_c_684_6: Ebat_684_6 >= 215.1
-Ebat_min_c_684_7: Ebat_684_7 >= 215.1
-Ebat_min_c_684_8: Ebat_684_8 >= 215.1
-Ebat_min_c_684_9: Ebat_684_9 >= 215.1
+Last_task_MT42SG_01: x_c_MT42SG_01_24 + x_d_MT42SG_01_24
+ + y_MT42SG_01_ore_pass0_24 + y_MT42SG_01_ore_pass1_24
+ + y_MT42SG_01_ore_pass2_24 + y_MT42SG_01_ore_pass3_24 = 0
+Last_task_MT42SG_02: x_c_MT42SG_02_24 + x_d_MT42SG_02_24
+ + y_MT42SG_02_ore_pass0_24 + y_MT42SG_02_ore_pass1_24
+ + y_MT42SG_02_ore_pass2_24 + y_MT42SG_02_ore_pass3_24 = 0
+Last_task_MT42SG_03: x_c_MT42SG_03_24 + x_d_MT42SG_03_24
+ + y_MT42SG_03_ore_pass0_24 + y_MT42SG_03_ore_pass1_24
+ + y_MT42SG_03_ore_pass2_24 + y_MT42SG_03_ore_pass3_24 = 0
+Last_task_MT42SG_04: x_c_MT42SG_04_24 + x_d_MT42SG_04_24
+ + y_MT42SG_04_ore_pass0_24 + y_MT42SG_04_ore_pass1_24
+ + y_MT42SG_04_ore_pass2_24 + y_MT42SG_04_ore_pass3_24 = 0
 PD_max_645_1: PD_645_1 <= 800
 PD_max_645_10: PD_645_10 <= 800
 PD_max_645_11: PD_645_11 <= 800
@@ -2500,30 +2326,30 @@ Pbat_max_c_675_6: Pbat_c_675_6 = 0
 Pbat_max_c_675_7: Pbat_c_675_7 = 0
 Pbat_max_c_675_8: Pbat_c_675_8 = 0
 Pbat_max_c_675_9: Pbat_c_675_9 = 0
-Pbat_max_c_684_1: Pbat_c_684_1 <= 1000
-Pbat_max_c_684_10: Pbat_c_684_10 <= 1000
-Pbat_max_c_684_11: Pbat_c_684_11 <= 1000
-Pbat_max_c_684_12: Pbat_c_684_12 <= 1000
-Pbat_max_c_684_13: Pbat_c_684_13 <= 1000
-Pbat_max_c_684_14: Pbat_c_684_14 <= 1000
-Pbat_max_c_684_15: Pbat_c_684_15 <= 1000
-Pbat_max_c_684_16: Pbat_c_684_16 <= 1000
-Pbat_max_c_684_17: Pbat_c_684_17 <= 1000
-Pbat_max_c_684_18: Pbat_c_684_18 <= 1000
-Pbat_max_c_684_19: Pbat_c_684_19 <= 1000
-Pbat_max_c_684_2: Pbat_c_684_2 <= 1000
-Pbat_max_c_684_20: Pbat_c_684_20 <= 1000
-Pbat_max_c_684_21: Pbat_c_684_21 <= 1000
-Pbat_max_c_684_22: Pbat_c_684_22 <= 1000
-Pbat_max_c_684_23: Pbat_c_684_23 <= 1000
-Pbat_max_c_684_24: Pbat_c_684_24 <= 1000
-Pbat_max_c_684_3: Pbat_c_684_3 <= 1000
-Pbat_max_c_684_4: Pbat_c_684_4 <= 1000
-Pbat_max_c_684_5: Pbat_c_684_5 <= 1000
-Pbat_max_c_684_6: Pbat_c_684_6 <= 1000
-Pbat_max_c_684_7: Pbat_c_684_7 <= 1000
-Pbat_max_c_684_8: Pbat_c_684_8 <= 1000
-Pbat_max_c_684_9: Pbat_c_684_9 <= 1000
+Pbat_max_c_684_1: Pbat_c_684_1 = 0
+Pbat_max_c_684_10: Pbat_c_684_10 = 0
+Pbat_max_c_684_11: Pbat_c_684_11 = 0
+Pbat_max_c_684_12: Pbat_c_684_12 = 0
+Pbat_max_c_684_13: Pbat_c_684_13 = 0
+Pbat_max_c_684_14: Pbat_c_684_14 = 0
+Pbat_max_c_684_15: Pbat_c_684_15 = 0
+Pbat_max_c_684_16: Pbat_c_684_16 = 0
+Pbat_max_c_684_17: Pbat_c_684_17 = 0
+Pbat_max_c_684_18: Pbat_c_684_18 = 0
+Pbat_max_c_684_19: Pbat_c_684_19 = 0
+Pbat_max_c_684_2: Pbat_c_684_2 = 0
+Pbat_max_c_684_20: Pbat_c_684_20 = 0
+Pbat_max_c_684_21: Pbat_c_684_21 = 0
+Pbat_max_c_684_22: Pbat_c_684_22 = 0
+Pbat_max_c_684_23: Pbat_c_684_23 = 0
+Pbat_max_c_684_24: Pbat_c_684_24 = 0
+Pbat_max_c_684_3: Pbat_c_684_3 = 0
+Pbat_max_c_684_4: Pbat_c_684_4 = 0
+Pbat_max_c_684_5: Pbat_c_684_5 = 0
+Pbat_max_c_684_6: Pbat_c_684_6 = 0
+Pbat_max_c_684_7: Pbat_c_684_7 = 0
+Pbat_max_c_684_8: Pbat_c_684_8 = 0
+Pbat_max_c_684_9: Pbat_c_684_9 = 0
 Pbat_max_c_692_1: Pbat_c_692_1 = 0
 Pbat_max_c_692_10: Pbat_c_692_10 = 0
 Pbat_max_c_692_11: Pbat_c_692_11 = 0
@@ -2788,30 +2614,30 @@ Pbat_max_d_675_6: Pbat_d_675_6 = 0
 Pbat_max_d_675_7: Pbat_d_675_7 = 0
 Pbat_max_d_675_8: Pbat_d_675_8 = 0
 Pbat_max_d_675_9: Pbat_d_675_9 = 0
-Pbat_max_d_684_1: Pbat_d_684_1 <= 1000
-Pbat_max_d_684_10: Pbat_d_684_10 <= 1000
-Pbat_max_d_684_11: Pbat_d_684_11 <= 1000
-Pbat_max_d_684_12: Pbat_d_684_12 <= 1000
-Pbat_max_d_684_13: Pbat_d_684_13 <= 1000
-Pbat_max_d_684_14: Pbat_d_684_14 <= 1000
-Pbat_max_d_684_15: Pbat_d_684_15 <= 1000
-Pbat_max_d_684_16: Pbat_d_684_16 <= 1000
-Pbat_max_d_684_17: Pbat_d_684_17 <= 1000
-Pbat_max_d_684_18: Pbat_d_684_18 <= 1000
-Pbat_max_d_684_19: Pbat_d_684_19 <= 1000
-Pbat_max_d_684_2: Pbat_d_684_2 <= 1000
-Pbat_max_d_684_20: Pbat_d_684_20 <= 1000
-Pbat_max_d_684_21: Pbat_d_684_21 <= 1000
-Pbat_max_d_684_22: Pbat_d_684_22 <= 1000
-Pbat_max_d_684_23: Pbat_d_684_23 <= 1000
-Pbat_max_d_684_24: Pbat_d_684_24 <= 1000
-Pbat_max_d_684_3: Pbat_d_684_3 <= 1000
-Pbat_max_d_684_4: Pbat_d_684_4 <= 1000
-Pbat_max_d_684_5: Pbat_d_684_5 <= 1000
-Pbat_max_d_684_6: Pbat_d_684_6 <= 1000
-Pbat_max_d_684_7: Pbat_d_684_7 <= 1000
-Pbat_max_d_684_8: Pbat_d_684_8 <= 1000
-Pbat_max_d_684_9: Pbat_d_684_9 <= 1000
+Pbat_max_d_684_1: Pbat_d_684_1 = 0
+Pbat_max_d_684_10: Pbat_d_684_10 = 0
+Pbat_max_d_684_11: Pbat_d_684_11 = 0
+Pbat_max_d_684_12: Pbat_d_684_12 = 0
+Pbat_max_d_684_13: Pbat_d_684_13 = 0
+Pbat_max_d_684_14: Pbat_d_684_14 = 0
+Pbat_max_d_684_15: Pbat_d_684_15 = 0
+Pbat_max_d_684_16: Pbat_d_684_16 = 0
+Pbat_max_d_684_17: Pbat_d_684_17 = 0
+Pbat_max_d_684_18: Pbat_d_684_18 = 0
+Pbat_max_d_684_19: Pbat_d_684_19 = 0
+Pbat_max_d_684_2: Pbat_d_684_2 = 0
+Pbat_max_d_684_20: Pbat_d_684_20 = 0
+Pbat_max_d_684_21: Pbat_d_684_21 = 0
+Pbat_max_d_684_22: Pbat_d_684_22 = 0
+Pbat_max_d_684_23: Pbat_d_684_23 = 0
+Pbat_max_d_684_24: Pbat_d_684_24 = 0
+Pbat_max_d_684_3: Pbat_d_684_3 = 0
+Pbat_max_d_684_4: Pbat_d_684_4 = 0
+Pbat_max_d_684_5: Pbat_d_684_5 = 0
+Pbat_max_d_684_6: Pbat_d_684_6 = 0
+Pbat_max_d_684_7: Pbat_d_684_7 = 0
+Pbat_max_d_684_8: Pbat_d_684_8 = 0
+Pbat_max_d_684_9: Pbat_d_684_9 = 0
 Pbat_max_d_692_1: Pbat_d_692_1 = 0
 Pbat_max_d_692_10: Pbat_d_692_10 = 0
 Pbat_max_d_692_11: Pbat_d_692_11 = 0
@@ -5007,7 +4833,7 @@ min_tasks_MT42SG_01_ore_pass0: y_MT42SG_01_ore_pass0_1
  + y_MT42SG_01_ore_pass0_23 + y_MT42SG_01_ore_pass0_24
  + y_MT42SG_01_ore_pass0_3 + y_MT42SG_01_ore_pass0_4 + y_MT42SG_01_ore_pass0_5
  + y_MT42SG_01_ore_pass0_6 + y_MT42SG_01_ore_pass0_7 + y_MT42SG_01_ore_pass0_8
- + y_MT42SG_01_ore_pass0_9 >= 6
+ + y_MT42SG_01_ore_pass0_9 >= 5
 min_tasks_MT42SG_01_ore_pass1: y_MT42SG_01_ore_pass1_1
  + y_MT42SG_01_ore_pass1_10 + y_MT42SG_01_ore_pass1_11
  + y_MT42SG_01_ore_pass1_12 + y_MT42SG_01_ore_pass1_13
@@ -5019,7 +4845,7 @@ min_tasks_MT42SG_01_ore_pass1: y_MT42SG_01_ore_pass1_1
  + y_MT42SG_01_ore_pass1_23 + y_MT42SG_01_ore_pass1_24
  + y_MT42SG_01_ore_pass1_3 + y_MT42SG_01_ore_pass1_4 + y_MT42SG_01_ore_pass1_5
  + y_MT42SG_01_ore_pass1_6 + y_MT42SG_01_ore_pass1_7 + y_MT42SG_01_ore_pass1_8
- + y_MT42SG_01_ore_pass1_9 >= 6
+ + y_MT42SG_01_ore_pass1_9 >= 5
 min_tasks_MT42SG_01_ore_pass2: y_MT42SG_01_ore_pass2_1
  + y_MT42SG_01_ore_pass2_10 + y_MT42SG_01_ore_pass2_11
  + y_MT42SG_01_ore_pass2_12 + y_MT42SG_01_ore_pass2_13
@@ -5031,7 +4857,7 @@ min_tasks_MT42SG_01_ore_pass2: y_MT42SG_01_ore_pass2_1
  + y_MT42SG_01_ore_pass2_23 + y_MT42SG_01_ore_pass2_24
  + y_MT42SG_01_ore_pass2_3 + y_MT42SG_01_ore_pass2_4 + y_MT42SG_01_ore_pass2_5
  + y_MT42SG_01_ore_pass2_6 + y_MT42SG_01_ore_pass2_7 + y_MT42SG_01_ore_pass2_8
- + y_MT42SG_01_ore_pass2_9 >= 6
+ + y_MT42SG_01_ore_pass2_9 >= 5
 min_tasks_MT42SG_01_ore_pass3: y_MT42SG_01_ore_pass3_1
  + y_MT42SG_01_ore_pass3_10 + y_MT42SG_01_ore_pass3_11
  + y_MT42SG_01_ore_pass3_12 + y_MT42SG_01_ore_pass3_13
@@ -5043,7 +4869,7 @@ min_tasks_MT42SG_01_ore_pass3: y_MT42SG_01_ore_pass3_1
  + y_MT42SG_01_ore_pass3_23 + y_MT42SG_01_ore_pass3_24
  + y_MT42SG_01_ore_pass3_3 + y_MT42SG_01_ore_pass3_4 + y_MT42SG_01_ore_pass3_5
  + y_MT42SG_01_ore_pass3_6 + y_MT42SG_01_ore_pass3_7 + y_MT42SG_01_ore_pass3_8
- + y_MT42SG_01_ore_pass3_9 >= 6
+ + y_MT42SG_01_ore_pass3_9 >= 5
 min_tasks_MT42SG_02_ore_pass0: y_MT42SG_02_ore_pass0_1
  + y_MT42SG_02_ore_pass0_10 + y_MT42SG_02_ore_pass0_11
  + y_MT42SG_02_ore_pass0_12 + y_MT42SG_02_ore_pass0_13
@@ -5055,7 +4881,7 @@ min_tasks_MT42SG_02_ore_pass0: y_MT42SG_02_ore_pass0_1
  + y_MT42SG_02_ore_pass0_23 + y_MT42SG_02_ore_pass0_24
  + y_MT42SG_02_ore_pass0_3 + y_MT42SG_02_ore_pass0_4 + y_MT42SG_02_ore_pass0_5
  + y_MT42SG_02_ore_pass0_6 + y_MT42SG_02_ore_pass0_7 + y_MT42SG_02_ore_pass0_8
- + y_MT42SG_02_ore_pass0_9 >= 6
+ + y_MT42SG_02_ore_pass0_9 >= 5
 min_tasks_MT42SG_02_ore_pass1: y_MT42SG_02_ore_pass1_1
  + y_MT42SG_02_ore_pass1_10 + y_MT42SG_02_ore_pass1_11
  + y_MT42SG_02_ore_pass1_12 + y_MT42SG_02_ore_pass1_13
@@ -5067,7 +4893,7 @@ min_tasks_MT42SG_02_ore_pass1: y_MT42SG_02_ore_pass1_1
  + y_MT42SG_02_ore_pass1_23 + y_MT42SG_02_ore_pass1_24
  + y_MT42SG_02_ore_pass1_3 + y_MT42SG_02_ore_pass1_4 + y_MT42SG_02_ore_pass1_5
  + y_MT42SG_02_ore_pass1_6 + y_MT42SG_02_ore_pass1_7 + y_MT42SG_02_ore_pass1_8
- + y_MT42SG_02_ore_pass1_9 >= 6
+ + y_MT42SG_02_ore_pass1_9 >= 5
 min_tasks_MT42SG_02_ore_pass2: y_MT42SG_02_ore_pass2_1
  + y_MT42SG_02_ore_pass2_10 + y_MT42SG_02_ore_pass2_11
  + y_MT42SG_02_ore_pass2_12 + y_MT42SG_02_ore_pass2_13
@@ -5079,7 +4905,7 @@ min_tasks_MT42SG_02_ore_pass2: y_MT42SG_02_ore_pass2_1
  + y_MT42SG_02_ore_pass2_23 + y_MT42SG_02_ore_pass2_24
  + y_MT42SG_02_ore_pass2_3 + y_MT42SG_02_ore_pass2_4 + y_MT42SG_02_ore_pass2_5
  + y_MT42SG_02_ore_pass2_6 + y_MT42SG_02_ore_pass2_7 + y_MT42SG_02_ore_pass2_8
- + y_MT42SG_02_ore_pass2_9 >= 6
+ + y_MT42SG_02_ore_pass2_9 >= 5
 min_tasks_MT42SG_02_ore_pass3: y_MT42SG_02_ore_pass3_1
  + y_MT42SG_02_ore_pass3_10 + y_MT42SG_02_ore_pass3_11
  + y_MT42SG_02_ore_pass3_12 + y_MT42SG_02_ore_pass3_13
@@ -5091,7 +4917,7 @@ min_tasks_MT42SG_02_ore_pass3: y_MT42SG_02_ore_pass3_1
  + y_MT42SG_02_ore_pass3_23 + y_MT42SG_02_ore_pass3_24
  + y_MT42SG_02_ore_pass3_3 + y_MT42SG_02_ore_pass3_4 + y_MT42SG_02_ore_pass3_5
  + y_MT42SG_02_ore_pass3_6 + y_MT42SG_02_ore_pass3_7 + y_MT42SG_02_ore_pass3_8
- + y_MT42SG_02_ore_pass3_9 >= 6
+ + y_MT42SG_02_ore_pass3_9 >= 5
 min_tasks_MT42SG_03_ore_pass0: y_MT42SG_03_ore_pass0_1
  + y_MT42SG_03_ore_pass0_10 + y_MT42SG_03_ore_pass0_11
  + y_MT42SG_03_ore_pass0_12 + y_MT42SG_03_ore_pass0_13
@@ -5103,7 +4929,7 @@ min_tasks_MT42SG_03_ore_pass0: y_MT42SG_03_ore_pass0_1
  + y_MT42SG_03_ore_pass0_23 + y_MT42SG_03_ore_pass0_24
  + y_MT42SG_03_ore_pass0_3 + y_MT42SG_03_ore_pass0_4 + y_MT42SG_03_ore_pass0_5
  + y_MT42SG_03_ore_pass0_6 + y_MT42SG_03_ore_pass0_7 + y_MT42SG_03_ore_pass0_8
- + y_MT42SG_03_ore_pass0_9 >= 6
+ + y_MT42SG_03_ore_pass0_9 >= 5
 min_tasks_MT42SG_03_ore_pass1: y_MT42SG_03_ore_pass1_1
  + y_MT42SG_03_ore_pass1_10 + y_MT42SG_03_ore_pass1_11
  + y_MT42SG_03_ore_pass1_12 + y_MT42SG_03_ore_pass1_13
@@ -5115,7 +4941,7 @@ min_tasks_MT42SG_03_ore_pass1: y_MT42SG_03_ore_pass1_1
  + y_MT42SG_03_ore_pass1_23 + y_MT42SG_03_ore_pass1_24
  + y_MT42SG_03_ore_pass1_3 + y_MT42SG_03_ore_pass1_4 + y_MT42SG_03_ore_pass1_5
  + y_MT42SG_03_ore_pass1_6 + y_MT42SG_03_ore_pass1_7 + y_MT42SG_03_ore_pass1_8
- + y_MT42SG_03_ore_pass1_9 >= 6
+ + y_MT42SG_03_ore_pass1_9 >= 5
 min_tasks_MT42SG_03_ore_pass2: y_MT42SG_03_ore_pass2_1
  + y_MT42SG_03_ore_pass2_10 + y_MT42SG_03_ore_pass2_11
  + y_MT42SG_03_ore_pass2_12 + y_MT42SG_03_ore_pass2_13
@@ -5127,7 +4953,7 @@ min_tasks_MT42SG_03_ore_pass2: y_MT42SG_03_ore_pass2_1
  + y_MT42SG_03_ore_pass2_23 + y_MT42SG_03_ore_pass2_24
  + y_MT42SG_03_ore_pass2_3 + y_MT42SG_03_ore_pass2_4 + y_MT42SG_03_ore_pass2_5
  + y_MT42SG_03_ore_pass2_6 + y_MT42SG_03_ore_pass2_7 + y_MT42SG_03_ore_pass2_8
- + y_MT42SG_03_ore_pass2_9 >= 6
+ + y_MT42SG_03_ore_pass2_9 >= 5
 min_tasks_MT42SG_03_ore_pass3: y_MT42SG_03_ore_pass3_1
  + y_MT42SG_03_ore_pass3_10 + y_MT42SG_03_ore_pass3_11
  + y_MT42SG_03_ore_pass3_12 + y_MT42SG_03_ore_pass3_13
@@ -5139,7 +4965,7 @@ min_tasks_MT42SG_03_ore_pass3: y_MT42SG_03_ore_pass3_1
  + y_MT42SG_03_ore_pass3_23 + y_MT42SG_03_ore_pass3_24
  + y_MT42SG_03_ore_pass3_3 + y_MT42SG_03_ore_pass3_4 + y_MT42SG_03_ore_pass3_5
  + y_MT42SG_03_ore_pass3_6 + y_MT42SG_03_ore_pass3_7 + y_MT42SG_03_ore_pass3_8
- + y_MT42SG_03_ore_pass3_9 >= 6
+ + y_MT42SG_03_ore_pass3_9 >= 5
 min_tasks_MT42SG_04_ore_pass0: y_MT42SG_04_ore_pass0_1
  + y_MT42SG_04_ore_pass0_10 + y_MT42SG_04_ore_pass0_11
  + y_MT42SG_04_ore_pass0_12 + y_MT42SG_04_ore_pass0_13
@@ -5151,7 +4977,7 @@ min_tasks_MT42SG_04_ore_pass0: y_MT42SG_04_ore_pass0_1
  + y_MT42SG_04_ore_pass0_23 + y_MT42SG_04_ore_pass0_24
  + y_MT42SG_04_ore_pass0_3 + y_MT42SG_04_ore_pass0_4 + y_MT42SG_04_ore_pass0_5
  + y_MT42SG_04_ore_pass0_6 + y_MT42SG_04_ore_pass0_7 + y_MT42SG_04_ore_pass0_8
- + y_MT42SG_04_ore_pass0_9 >= 6
+ + y_MT42SG_04_ore_pass0_9 >= 5
 min_tasks_MT42SG_04_ore_pass1: y_MT42SG_04_ore_pass1_1
  + y_MT42SG_04_ore_pass1_10 + y_MT42SG_04_ore_pass1_11
  + y_MT42SG_04_ore_pass1_12 + y_MT42SG_04_ore_pass1_13
@@ -5163,7 +4989,7 @@ min_tasks_MT42SG_04_ore_pass1: y_MT42SG_04_ore_pass1_1
  + y_MT42SG_04_ore_pass1_23 + y_MT42SG_04_ore_pass1_24
  + y_MT42SG_04_ore_pass1_3 + y_MT42SG_04_ore_pass1_4 + y_MT42SG_04_ore_pass1_5
  + y_MT42SG_04_ore_pass1_6 + y_MT42SG_04_ore_pass1_7 + y_MT42SG_04_ore_pass1_8
- + y_MT42SG_04_ore_pass1_9 >= 6
+ + y_MT42SG_04_ore_pass1_9 >= 5
 min_tasks_MT42SG_04_ore_pass2: y_MT42SG_04_ore_pass2_1
  + y_MT42SG_04_ore_pass2_10 + y_MT42SG_04_ore_pass2_11
  + y_MT42SG_04_ore_pass2_12 + y_MT42SG_04_ore_pass2_13
@@ -5175,7 +5001,7 @@ min_tasks_MT42SG_04_ore_pass2: y_MT42SG_04_ore_pass2_1
  + y_MT42SG_04_ore_pass2_23 + y_MT42SG_04_ore_pass2_24
  + y_MT42SG_04_ore_pass2_3 + y_MT42SG_04_ore_pass2_4 + y_MT42SG_04_ore_pass2_5
  + y_MT42SG_04_ore_pass2_6 + y_MT42SG_04_ore_pass2_7 + y_MT42SG_04_ore_pass2_8
- + y_MT42SG_04_ore_pass2_9 >= 6
+ + y_MT42SG_04_ore_pass2_9 >= 5
 min_tasks_MT42SG_04_ore_pass3: y_MT42SG_04_ore_pass3_1
  + y_MT42SG_04_ore_pass3_10 + y_MT42SG_04_ore_pass3_11
  + y_MT42SG_04_ore_pass3_12 + y_MT42SG_04_ore_pass3_13
@@ -5187,7 +5013,7 @@ min_tasks_MT42SG_04_ore_pass3: y_MT42SG_04_ore_pass3_1
  + y_MT42SG_04_ore_pass3_23 + y_MT42SG_04_ore_pass3_24
  + y_MT42SG_04_ore_pass3_3 + y_MT42SG_04_ore_pass3_4 + y_MT42SG_04_ore_pass3_5
  + y_MT42SG_04_ore_pass3_6 + y_MT42SG_04_ore_pass3_7 + y_MT42SG_04_ore_pass3_8
- + y_MT42SG_04_ore_pass3_9 >= 6
+ + y_MT42SG_04_ore_pass3_9 >= 5
 Bounds
  Pgrid_611_1 free
  Pgrid_611_10 free

@@ -183,7 +183,7 @@ class OptConstraints(OptRules):
         # ======== 2. Dinámica del banco de baterías ========
 
         def SoC_constraint(model, b, t):
-            if b ==   self.batteries.get_node()[0]:
+            if b ==   False: #self.batteries.get_node()[0]:
                 if t != model.T[-1]:
                     model += (
                         model.Ebat[(b, t+1)] == model.Ebat[(b, t)] + eta_c_bat * model.Pbat_c[(b, t)] * dt - (1 / eta_d_bat) * model.Pbat_d[(b, t)] * dt
@@ -230,6 +230,7 @@ class OptConstraints(OptRules):
                 ), f"EEV_dynamics_{v}_{t}"
             else:
                 model += model.EEV[v, model.T[0]] == model.EEV[v, model.T[-1]], f"EEV_cyclic_{v}"
+                model += pulp.lpSum(model.y[v,w, model.T[-1]] for w in model.Vtask) + model.x_c[v, model.T[-1]] +  model.x_d[v, model.T[-1]] == 0, f"Last_task_{v}"
             model += (
                 model.EEV[v, t] <= float(self.trucks.get_battery_capacity(v))
             ), f"EEV_bound_max_{v}_{t}"
@@ -259,7 +260,7 @@ class OptConstraints(OptRules):
         # ======== 5. Número de tareas por EV (mínimo y máximo) ========
         def Bound_task(model, v, w):
             model += (
-                pulp.lpSum(model.y[v,w ,t] for t in model.T) >= 6 #self.tasks.get_min_tasks(v, w)
+                pulp.lpSum(model.y[v,w ,t] for t in model.T) >= 5 #self.tasks.get_min_tasks(v, w)
             ), f"min_tasks_{v}_{w}"
             model += (
                 pulp.lpSum(model.y[v, w, t] for t in model.T) <= 10 #self.tasks.get_max_tasks(v, w)
@@ -375,7 +376,7 @@ class OptObjective(OptRules):
         """
         dt = float(self.time.get_timestep()[0])
         model += pulp.lpSum(
-            self.time.get_fix_cost(t) * model.Pgrid[b, t] * dt +
+            self.time.get_marginal_cost(t) * model.Pgrid[b, t] * dt +
             self.conv_gen.get_cost_diesel() * model.PD[b, t] * dt
             for b in model.B
             for t in model.T

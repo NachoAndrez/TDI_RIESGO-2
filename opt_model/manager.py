@@ -112,8 +112,14 @@ class OptModel:
             if hasattr(var, 'varValue'):  # Verificar que la variable tenga un valor asociado
                 indices= []
                 if 'nodes' in index_names:
-                 node_index = next((t for t in opt_model.model.B if t in var_name), None)
-                 indices.append(node_index)
+                    node_index = next((t for t in opt_model.model.B if t in var_name), None)
+                    indices.append(node_index)
+                if 'truck' in index_names:
+                    node_index = next((t for t in opt_model.model.V if t in var_name), None)
+                    indices.append(node_index)
+                if 'task' in index_names:
+                    node_index = next((t for t in opt_model.model.Vtask if t in var_name), None)
+                    indices.append(node_index)
             
                 parts = var.name.split('_') 
                 indices.append(float(parts[-1]))   
