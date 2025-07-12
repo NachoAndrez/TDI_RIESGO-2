@@ -5,7 +5,7 @@ import time
 import pandas as pd
 
 class OptModel:
-    def __init__(self, trucks, tasks, pv, grid, time, Generator, BESS):
+    def __init__(self, trucks, tasks, pv, grid, time, Generator, BESS, Demand):
         self.trucks = trucks
         self.tasks = tasks
         self.pv = pv
@@ -13,25 +13,26 @@ class OptModel:
         self.time = time
         self.conv_gen = Generator
         self.BESS = BESS
+        self.Demand = Demand
 
     def build_model(self):
         # 1. Crear modelo base
         self.model = pulp.LpProblem("Microgrid_Operation_Model", pulp.LpMinimize)
 
         # 2. Cargar reglas comunes
-        rules = OptRules(self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
+        rules = OptRules(self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS, self.Demand)
 
         # 3. Construir conjuntos, variables, restricciones y objetivo
-        OptSets.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
+        OptSets.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS, self.Demand)
         OptSets.build_sets(rules, self.model)
 
-        OptVars.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
+        OptVars.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS, self.Demand)
         OptVars.build_all_variables(rules, self.model)
 
-        OptConstraints.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
+        OptConstraints.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS, self.Demand)
         OptConstraints.build_all_constraints(rules, self.model)
 
-        OptObjective.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS)
+        OptObjective.__init__(rules, self.trucks, self.tasks, self.pv, self.grid, self.time, self.conv_gen, self.BESS, self.Demand)
         OptObjective.build_objective_connected_to_grid(rules, self.model)
 
         # 4. Exportar modelo a archivo .lp
@@ -119,6 +120,9 @@ class OptModel:
                     indices.append(node_index)
                 if 'task' in index_names:
                     node_index = next((t for t in opt_model.model.Vtask if t in var_name), None)
+                    indices.append(node_index)
+                if 'lines' in index_names:
+                    node_index = next((t for t in opt_model.model.L if t in var_name), None)
                     indices.append(node_index)
             
                 parts = var.name.split('_') 

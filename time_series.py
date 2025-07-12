@@ -19,7 +19,7 @@ class Time:
         return times
 
     def get_marginal_cost(self, keys= None):
-        return float(self.get('marginal_cost', str(keys)))
+        return float(self.get('marginal_cost_2', str(keys)))
     
     def get_fix_cost(self, keys= None):
         return float(self.get('fix_cost', str(keys)))

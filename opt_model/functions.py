@@ -6,7 +6,7 @@ import time
 
 class OptRules(object):
 
-    def __init__(self,trucks, tasks, pv, grid, time, Generator, BESS):
+    def __init__(self,trucks, tasks, pv, grid, time, Generator, BESS, Demand):
         self.trucks = trucks
         self.tasks  = tasks
         self.pv     = pv
@@ -14,6 +14,7 @@ class OptRules(object):
         self.time   = time
         self.conv_gen = Generator
         self.batteries = BESS
+        self.Demand = Demand
 
 
 
@@ -72,6 +73,12 @@ class OptVars(OptRules):
             for t in model.T:
                 model.PD[(b, t)] = pulp.LpVariable(
                     f"PD_{b}_{t}", lowBound=0, cat='Continuous'
+                )
+        model.D_not_serv = {}
+        for b in model.B:
+            for t in model.T:
+                model.D_not_serv[(b, t)] = pulp.LpVariable(
+                    f"D_not_ser{b}_{t}", lowBound=0, cat='Continuous'
                 )
 
         model.PPV = {}
@@ -169,7 +176,7 @@ class OptConstraints(OptRules):
 
         # ======== 1. Límite de potencia desde la red ========
         def max_grid(model, b, t):
-            if b == '650':
+            if b == False: #'650':
                 Pmax = float(self.grid.get_grid_limit()[0])
                 model += (model.Pgrid[(b, t)] <= Pmax
                       ), f"limit_Pgrid_{b}_{t}"
@@ -271,8 +278,8 @@ class OptConstraints(OptRules):
 
         def diesel_limit_gen(model, b, t):
             if b in self.conv_gen.get_nodes() :
-                model += model.PD[b, t] >= 0, f"PD_min_{b}_{t}"
-                model += model.PD[b, t] <= PDmax, f"PD_max_{b}_{t}"
+                model += model.PD[b, t] >= PDmin, f"PD_min_{b}_{t}"
+                model += model.PD[b, t] <= PDmax*500/800*0.93, f"PD_max_{b}_{t}"
             else:
                 model += model.PD[b, t] == 0, f"PD_min_{b}_{t}"
 
@@ -288,6 +295,7 @@ class OptConstraints(OptRules):
 
         # ======== 8. Balance nodal de potencia activa ========
         def Balance_nodal(model, b, t):
+            if 'Grid' == 'Grid':
                 # Vehículos en b
                 EVs_b = model.Vb.get(b, [])
 
@@ -299,18 +307,38 @@ class OptConstraints(OptRules):
                     + model.PPV[b, t]
                     + model.PD[b, t]
                     + model.Pgrid[b, t]
+                    +model.D_not_serv[(b, t)]
                     + f_in
                 )
 
                 rhs = (
                     model.Pbat_c[b, t]
                     + pulp.lpSum(model.PEV_c[v, t] for v in EVs_b)
-                    + 2#self.grid.get_demand(b, t)   #FALTA AGRAGAR DEMANDAS
+                    + self.Demand.consume_per_node(b, t)   
                     + f_out
                 )
 
                 model += (lhs == rhs), f"balance_nodal_{b}_{t}"
+            else:
 
+                f_in = pulp.lpSum(model.f[l, t] for l in model.Lin[b]) if b in model.Lin else 0
+                f_out = pulp.lpSum(model.f[l, t] for l in model.Lout[b]) if b in model.Lout else 0
+                lhs = (
+                    + model.Pbat_d[b, t]
+                    + model.PPV[b, t]
+                    + model.PD[b, t]
+                    + model.Pgrid[b, t]
+                    +model.D_not_serv[(b, t)]
+                    + f_in
+                )
+
+                rhs = (
+                    model.Pbat_c[b, t]
+                    + self.Demand.consume_per_node(b, t) 
+                    + f_out
+                )
+
+                model += (lhs == rhs), f"balance_nodal_{b}_{t}"
 
 
         # ======== 9. Flujo de potencia activa por línea ========
@@ -374,10 +402,12 @@ class OptObjective(OptRules):
         Define la función objetivo para el caso conectado a la red:
         Minimizar el costo de operación de energía desde la red y generación diésel.
         """
+        penalty_cost = 1.9
         dt = float(self.time.get_timestep()[0])
         model += pulp.lpSum(
-            self.time.get_marginal_cost(t) * model.Pgrid[b, t] * dt +
-            self.conv_gen.get_cost_diesel() * model.PD[b, t] * dt
+            self.time.get_fix_cost(t) * model.Pgrid[b, t] * dt +
+            self.conv_gen.get_cost_diesel() * model.PD[b, t] * dt +
+            penalty_cost * model.D_not_serv[b, t]
             for b in model.B
             for t in model.T
         ), "Total_Operation_Cost"
