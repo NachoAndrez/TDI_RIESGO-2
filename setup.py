@@ -101,8 +101,19 @@ try:
     model = opt.build_model()
 
     # 2) Crear OutputManager.
-    #    NOTA: OutputManager no necesita las 2 reservas; pásale solo una para evitar TypeError
-    crear_outputmanager = OutputManager(PV, red, tiempo, thermal, otros, Demanda, reserva_up, Wind)
+    #    NOTA: la clase acepta dos objetos de reserva; si no tienes reserva de bajada
+    #    pásala como None y se reutilizará la información de subida internamente.
+    crear_outputmanager = OutputManager(
+        PV,
+        red,
+        tiempo,
+        thermal,
+        otros,
+        Demanda,
+        reserva_up,
+        reserva_down=reserva_down,
+        Wind=Wind,
+    )
 
     # 3) Sufijo para importar duales (lo usaremos en la corrida LP)
     if not hasattr(model, "dual"):
