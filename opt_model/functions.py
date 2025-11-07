@@ -8,16 +8,29 @@ class OptRules(object):
     """
     Clase base para definir conjuntos, variables, restricciones y función objetivo.
     """
-    def __init__(self, PV, red, tiempo, thermal, otros, Demanda, reserva, Wind):
+
+    def __init__(
+        self,
+        PV,
+        red,
+        tiempo,
+        thermal,
+        otros,
+        Demanda,
+        reserva_up,
+        reserva_down=None,
+        Wind=None,
+    ):
         self.pv = PV
         self.grid = red
         self.time = tiempo
         self.thermal = thermal
-        self.reserva = reserva
-        self.Wind = Wind
         self.others = otros
         self.load = Demanda
-        self.others = otros
+        self.reserva_up = reserva_up
+        # Si no se entrega reserva de bajada explícita, reutilizar la de subida.
+        self.reserva_down = reserva_down if reserva_down is not None else reserva_up
+        self.Wind = Wind
 
 # =========================
 #      CONJUNTOS
@@ -208,13 +221,13 @@ class OptConstraints(OptRules):
 
         # requerimiento de reserva de subida en la barra
         def reserve_balance_up_rule(m, b, t):
-            gens_b = self.thermal.get_name_per_node(b)  
-            return sum(m.R_up[g, t] for g in gens_b) == self.reserva.requirement_per_node(b, t)
+            gens_b = self.thermal.get_name_per_node(b)
+            return sum(m.R_up[g, t] for g in gens_b) == self.reserva_up.requirement_per_node(b, t)
 
         # requerimiento de reserva de bajada en la barra
         def reserve_balance_down_rule(m, b, t):
             gens_b = self.thermal.get_name_per_node(b)
-            return sum(m.R_down[g, t] for g in gens_b) == self.reserva.requirement_per_node(b, t)
+            return sum(m.R_down[g, t] for g in gens_b) == self.reserva_down.requirement_per_node(b, t)
 
         # P_tg + R^up_tg <= x_tg * Pmax_g
         def reserve_coupling_up_rule(m, g, t):

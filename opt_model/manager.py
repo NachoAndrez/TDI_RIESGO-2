@@ -13,6 +13,9 @@ class OptModel:
     """
     Firma alineada con OptRules.__init__ en functions_pyomo.py:
     (PV, red, tiempo, thermal, otros, Demanda, reserva_up, reserva_down, Wind)
+
+    "reserva_down" es opcional; cuando es None el modelo reutiliza la información
+    de "reserva_up" para ambos sentidos.
     """
     def __init__(self, PV, red, tiempo, thermal, otros, Demanda, reserva_up, reserva_down, Wind):
         self.pv           = PV
