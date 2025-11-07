@@ -17,7 +17,18 @@ class OptModel:
     "reserva_down" es opcional; cuando es None el modelo reutiliza la información
     de "reserva_up" para ambos sentidos.
     """
-    def __init__(self, PV, red, tiempo, thermal, otros, Demanda, reserva_up, reserva_down, Wind):
+    def __init__(
+        self,
+        PV,
+        red,
+        tiempo,
+        thermal,
+        otros,
+        Demanda,
+        reserva_up,
+        reserva_down=None,
+        Wind=None,
+    ):
         self.pv           = PV
         self.grid         = red
         self.time         = tiempo
@@ -25,7 +36,7 @@ class OptModel:
         self.others       = otros
         self.load         = Demanda
         self.reserva_up   = reserva_up
-        self.reserva_down = reserva_down
+        self.reserva_down = reserva_down if reserva_down is not None else reserva_up
         self.Wind         = Wind
 
     def build_model(self):
