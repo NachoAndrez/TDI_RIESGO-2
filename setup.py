@@ -1,3 +1,4 @@
+# setup.py (versión original con UNA reserva)
 # --- Importar módulo de lectura ---
 import in_out.reader as reader
 import pandas as pd
@@ -17,14 +18,24 @@ import gen.w_gen as w_gen
 
 # --- Importar módulos de optimización ---
 from opt_model.manager import OptModel
-from opt_model.functions import OptVars, OptSets, OptConstraints, OptObjective, OutputManager
+from opt_model.functions import OutputManager
 import pyomo.environ as pyo
 from pyomo.core import TransformationFactory
 from pyomo.opt import SolverFactory
 
-# ===============================
-#  Helpers de exportación
-# ===============================
+# --- Crear instancias de los componentes ---
+Demanda  = load.ActiveLoad()
+PV       = pv_gen.PhotovoltaicGen()
+red      = grid.Grid_grid()
+tiempo   = time_series.Time()
+thermal  = thermal_gen.ThermalGen()
+otros    = others.Others()
+reserva  = reserve.RerserveRequirementLoad()   # <- UNA sola reserva
+Wind     = w_gen.WindGen()
+
+# OutputManager hereda de OptRules -> respeta el orden (PV, red, tiempo, thermal, otros, Demanda, reserva, Wind)
+crear_outputmanager = OutputManager(PV, red, tiempo, thermal, otros, Demanda, reserva, Wind)
+
 # --- Directorio para guardar resultados ---
 path = "logs/"
 os.makedirs(path, exist_ok=True)
@@ -35,15 +46,10 @@ def print_to_csv(df, file_name):
     df.to_csv(os.path.join(path, file_name), index=True)
 
 def write_excel_sheets(dfs_dict, xlsx_path):
-    """
-    Escribe un Excel con una hoja por cada DataFrame del diccionario.
-    Intenta engine 'openpyxl' y luego 'xlsxwriter' como fallback.
-    """
     dfs_dict = {k: v for k, v in dfs_dict.items() if v is not None}
     if not dfs_dict:
         print("Aviso: no hay DataFrames para exportar a Excel.")
         return
-
     def _write_with_engine(engine_name):
         with pd.ExcelWriter(xlsx_path, engine=engine_name) as writer:
             for sheet, df in dfs_dict.items():
@@ -55,64 +61,42 @@ def write_excel_sheets(dfs_dict, xlsx_path):
                     if isinstance(flat.index, pd.MultiIndex):
                         flat = flat.reset_index()
                     flat.to_excel(writer, sheet_name=sheetname, index=False)
-
     try:
         _write_with_engine("openpyxl")
     except Exception as e1:
         try:
             _write_with_engine("xlsxwriter")
         except Exception as e2:
-            print(f"Aviso: no se pudo escribir Excel (openpyxl/xlsxwriter no disponibles o error). "
-                  f"Instala 'openpyxl' o 'XlsxWriter'. Detalle: {e1} | {e2}")
+            print(f"Aviso: no se pudo escribir Excel. Detalle: {e1} | {e2}")
+
+# Debug rápido:
+L_list = list(red.get_line_ids())
+print("[DEBUG] Line IDs:", L_list)
+bad_ids = [l for l in L_list if isinstance(l, float) and (l != l)]  # NaN != NaN
+print("[DEBUG] IDs NaN:", bad_ids)
+
+reactancias = {l: red.get_reactance(l) for l in L_list}
+import math
+bad_vals = [l for l, x in reactancias.items() if (x is None) or (isinstance(x, float) and math.isnan(x)) or (x <= 0)]
+print("[DEBUG] Líneas con reactancia inválida:", [(l, reactancias[l]) for l in bad_vals])
+            
 
 # ===============================
 #            MAIN
 # ===============================
 try:
-    # 0) Instanciar componentes base
-    Demanda  = load.ActiveLoad()
-    PV       = pv_gen.PhotovoltaicGen()
-    red      = grid.Grid_grid()
-    tiempo   = time_series.Time()
-    thermal  = thermal_gen.ThermalGen()
-    otros    = others.Others()
-    Wind     = w_gen.WindGen()
-
-    # 0.1) Instanciar reservas con compatibilidad de nombres
-    #      - Si existen clases separadas *_up/_down: úsalas.
-    #      - Si no, usa la clase unificada RerserveRequirementLoad(sheet=...).
-    try:
-        reserva_up   = reserve.RerserveRequirementLoad_up()
-        reserva_down = reserve.RerserveRequirementLoad_down()
-    except AttributeError:
-        # Fallback a clase unificada
-        if hasattr(reserve, "RerserveRequirementLoad"):
-            reserva_up   = reserve.RerserveRequirementLoad(sheet="reserva_subida")
-            reserva_down = reserve.RerserveRequirementLoad(sheet="reserva_bajada")
-        else:
-            raise ImportError(
-                "El módulo gen.reserve no expone RerserveRequirementLoad_up/_down "
-                "ni RerserveRequirementLoad(sheet=...). Revisa gen/reserve.py."
-            )
-
-    # 1) Construir modelo (OJO con el orden que espera OptRules.__init__)
-    # Firma correcta (PV, red, tiempo, thermal, otros, Demanda, reserva_up, reserva_down, Wind)
-    opt = OptModel(PV, red, tiempo, thermal, otros, Demanda, reserva_up, reserva_down, Wind)
+    # 1) Construir modelo
+    opt = OptModel(Demanda, PV, red, tiempo, thermal, otros, reserva, Wind)
     model = opt.build_model()
 
-    # 2) Crear OutputManager.
-    #    NOTA: OutputManager no necesita las 2 reservas; pásale solo una para evitar TypeError
-    crear_outputmanager = OutputManager(PV, red, tiempo, thermal, otros, Demanda, reserva_up,reserva_down=reserva_down, Wind=Wind)
-
-    # 3) Sufijo para importar duales (lo usaremos en la corrida LP)
+    # Sufijo para importar duales
     if not hasattr(model, "dual"):
         model.dual = pyo.Suffix(direction=pyo.Suffix.IMPORT)
 
-    # 4) Resolver MIP normalmente (UC + despacho) con tu wrapper
-    #    Ajusta el mipgap si quieres (0.5% aquí)
+    # 2) Resolver MIP (UC + despacho)
     opt.solve_model(0.5/100, solvername='gurobi', log_folder=path, model=model)
 
-    # 5) Fijar binarios al óptimo (protegido si vienen None)
+    # 3) Fijar binarios al óptimo
     def _fix_bin(varname, g, t):
         if hasattr(model, varname):
             v = getattr(model, varname)[g, t]
@@ -123,22 +107,22 @@ try:
 
     for g in model.G.ordered_data():
         for t in model.T.ordered_data():
-            _fix_bin("x_th", g, t)   # aparece en límites -> importante fijarlo
-            _fix_bin("u_th", g, t)   # si no participa en restricciones suele ser None -> fijar 0
-            _fix_bin("d_th", g, t)   # idem
+            _fix_bin("x_th", g, t)
+            _fix_bin("u_th", g, t)
+            _fix_bin("d_th", g, t)
 
-    # 6) Relajar integralidad (LP puro)
+    # 4) Relajar integralidad (LP puro)
     TransformationFactory('core.relax_integer_vars').apply_to(model)
 
-    # 7) Reasegurar el sufijo dual (por si el relax recrea componentes)
+    # Reasegurar sufijo dual
     if not hasattr(model, "dual"):
         model.dual = pyo.Suffix(direction=pyo.Suffix.IMPORT)
 
-    # 8) Segunda resolución (LP) llamando directo a Gurobi importando duales
+    # 5) Segunda resolución (LP) importando duales
     solver = SolverFactory('gurobi')
     results = solver.solve(model, tee=False, load_solutions=True, suffixes=['dual'])
 
-    # 9) Exportar variables principales (CSV)
+    # 6) Exportar variables
     P_th   = crear_outputmanager.get_var(model.P_th, ['THgen', 'interval'])
     P_ls   = crear_outputmanager.get_var(model.P_ls, ['nodes', 'interval'])
     P_w    = crear_outputmanager.get_var(model.P_w,  ['Wgen', 'interval'])
@@ -155,31 +139,24 @@ try:
     print_to_csv(R_up,   "R_up.csv")
     print_to_csv(R_down, "R_down.csv")
 
-    # 10) Exportar LMPs (costos marginales por barra y hora)
+    # 7) LMPs
     LMP = None
     try:
-        # $/MWh si tu FO multiplica por dt
         LMP = crear_outputmanager.get_LMPs(model, divide_by_dt=True)
     except Exception as e:
         print(f"Advertencia: no se pudieron obtener LMPs ({e}).")
     print_to_csv(LMP, "LMP.csv")
 
-    # 11) Excel unificado con hojas separadas
+    # 8) Excel unificado
     excel_path = os.path.join(path, "resultados.xlsx")
     sheets = {
-        "P_th": P_th,
-        "P_ls": P_ls,
-        "P_w": P_w,
-        "P_pv": P_pv,
-        "flow": Flow,
-        "LMP": LMP,
-        "R_up": R_up,
-        "R_down": R_down,
+        "P_th": P_th, "P_ls": P_ls, "P_w": P_w, "P_pv": P_pv,
+        "flow": Flow, "LMP": LMP, "R_up": R_up, "R_down": R_down,
     }
     write_excel_sheets(sheets, excel_path)
     print(f"Resultados guardados en: {excel_path}")
 
-    # 12) Limpieza (si tu reader crea temporales parquet)
+    # 9) Limpieza
     reader.eliminar_parquet()
 
 except Exception as e:

@@ -1,0 +1,96 @@
+
+Gurobi 12.0.3 (win64) logging started Fri Nov  7 00:29:11 2025
+
+Set parameter LogFile to value "logs/gurobi.log"
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (win64 - Windows 11.0 (26100.2))
+
+CPU model: 12th Gen Intel(R) Core(TM) i7-1255U, instruction set [SSE2|AVX|AVX2]
+Thread count: 10 physical cores, 12 logical processors, using up to 4 threads
+
+Non-default parameters:
+MIPGap  0.005
+QCPDual  1
+Threads  4
+
+Optimize a model with 1524 rows, 792 columns and 3855 nonzeros
+Model fingerprint: 0xe738d176
+Variable types: 576 continuous, 216 integer (216 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+02]
+  Objective range  [1e+00, 1e+03]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [5e-02, 4e+04]
+Presolve removed 504 rows and 604 columns
+Presolve time: 0.02s
+
+Explored 0 nodes (0 simplex iterations) in 0.04 seconds (0.00 work units)
+Thread count was 1 (of 12 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+
+Gurobi 12.0.3 (win64) logging started Fri Nov  7 00:32:24 2025
+
+Set parameter LogFile to value "logs/gurobi.log"
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (win64 - Windows 11.0 (26100.2))
+
+CPU model: 12th Gen Intel(R) Core(TM) i7-1255U, instruction set [SSE2|AVX|AVX2]
+Thread count: 10 physical cores, 12 logical processors, using up to 4 threads
+
+Non-default parameters:
+MIPGap  0.005
+QCPDual  1
+Threads  4
+
+Optimize a model with 1524 rows, 792 columns and 3855 nonzeros
+Model fingerprint: 0x03116577
+Variable types: 576 continuous, 216 integer (216 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+02]
+  Objective range  [1e+00, 1e+03]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [5e-02, 4e+04]
+Presolve removed 504 rows and 604 columns
+Presolve time: 0.00s
+
+Explored 0 nodes (0 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 1 (of 12 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -
+
+Gurobi 12.0.3 (win64) logging started Fri Nov  7 00:34:34 2025
+
+Set parameter LogFile to value "logs/gurobi.log"
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (win64 - Windows 11.0 (26100.2))
+
+CPU model: 12th Gen Intel(R) Core(TM) i7-1255U, instruction set [SSE2|AVX|AVX2]
+Thread count: 10 physical cores, 12 logical processors, using up to 4 threads
+
+Non-default parameters:
+MIPGap  0.005
+QCPDual  1
+Threads  4
+
+Optimize a model with 1524 rows, 792 columns and 3855 nonzeros
+Model fingerprint: 0x59bcddb4
+Variable types: 576 continuous, 216 integer (216 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+02]
+  Objective range  [1e+00, 1e+03]
+  Bounds range     [1e+00, 1e+00]
+  RHS range        [5e-02, 4e+04]
+Presolve removed 1008 rows and 532 columns
+Presolve time: 0.00s
+
+Explored 0 nodes (0 simplex iterations) in 0.00 seconds (0.00 work units)
+Thread count was 1 (of 12 available processors)
+
+Solution count 0
+
+Model is infeasible
+Best objective -, best bound -, gap -

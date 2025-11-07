@@ -535,122 +535,98 @@ c_u_Max_gen(TH_02_24)_:
 
 c_u_Max_gen(TH_03_1)_:
 +1 P_th(TH_03_1)
--300.0 x_th(TH_03_1)
 <= 0
 
 c_u_Max_gen(TH_03_2)_:
 +1 P_th(TH_03_2)
--300.0 x_th(TH_03_2)
 <= 0
 
 c_u_Max_gen(TH_03_3)_:
 +1 P_th(TH_03_3)
--300.0 x_th(TH_03_3)
 <= 0
 
 c_u_Max_gen(TH_03_4)_:
 +1 P_th(TH_03_4)
--300.0 x_th(TH_03_4)
 <= 0
 
 c_u_Max_gen(TH_03_5)_:
 +1 P_th(TH_03_5)
--300.0 x_th(TH_03_5)
 <= 0
 
 c_u_Max_gen(TH_03_6)_:
 +1 P_th(TH_03_6)
--300.0 x_th(TH_03_6)
 <= 0
 
 c_u_Max_gen(TH_03_7)_:
 +1 P_th(TH_03_7)
--300.0 x_th(TH_03_7)
 <= 0
 
 c_u_Max_gen(TH_03_8)_:
 +1 P_th(TH_03_8)
--300.0 x_th(TH_03_8)
 <= 0
 
 c_u_Max_gen(TH_03_9)_:
 +1 P_th(TH_03_9)
--300.0 x_th(TH_03_9)
 <= 0
 
 c_u_Max_gen(TH_03_10)_:
 +1 P_th(TH_03_10)
--300.0 x_th(TH_03_10)
 <= 0
 
 c_u_Max_gen(TH_03_11)_:
 +1 P_th(TH_03_11)
--300.0 x_th(TH_03_11)
 <= 0
 
 c_u_Max_gen(TH_03_12)_:
 +1 P_th(TH_03_12)
--300.0 x_th(TH_03_12)
 <= 0
 
 c_u_Max_gen(TH_03_13)_:
 +1 P_th(TH_03_13)
--300.0 x_th(TH_03_13)
 <= 0
 
 c_u_Max_gen(TH_03_14)_:
 +1 P_th(TH_03_14)
--300.0 x_th(TH_03_14)
 <= 0
 
 c_u_Max_gen(TH_03_15)_:
 +1 P_th(TH_03_15)
--300.0 x_th(TH_03_15)
 <= 0
 
 c_u_Max_gen(TH_03_16)_:
 +1 P_th(TH_03_16)
--300.0 x_th(TH_03_16)
 <= 0
 
 c_u_Max_gen(TH_03_17)_:
 +1 P_th(TH_03_17)
--300.0 x_th(TH_03_17)
 <= 0
 
 c_u_Max_gen(TH_03_18)_:
 +1 P_th(TH_03_18)
--300.0 x_th(TH_03_18)
 <= 0
 
 c_u_Max_gen(TH_03_19)_:
 +1 P_th(TH_03_19)
--300.0 x_th(TH_03_19)
 <= 0
 
 c_u_Max_gen(TH_03_20)_:
 +1 P_th(TH_03_20)
--300.0 x_th(TH_03_20)
 <= 0
 
 c_u_Max_gen(TH_03_21)_:
 +1 P_th(TH_03_21)
--300.0 x_th(TH_03_21)
 <= 0
 
 c_u_Max_gen(TH_03_22)_:
 +1 P_th(TH_03_22)
--300.0 x_th(TH_03_22)
 <= 0
 
 c_u_Max_gen(TH_03_23)_:
 +1 P_th(TH_03_23)
--300.0 x_th(TH_03_23)
 <= 0
 
 c_u_Max_gen(TH_03_24)_:
 +1 P_th(TH_03_24)
--300.0 x_th(TH_03_24)
 <= 0
 
 c_u_PV_gen_limit(PV_01_1)_:
@@ -3761,139 +3737,116 @@ c_u_RampUpTH(TH_02_24)_:
 c_u_RampUpTH(TH_03_2)_:
 -1 P_th(TH_03_1)
 +1 P_th(TH_03_2)
--300.0 u_th(TH_03_2)
 <= 10.0
 
 c_u_RampUpTH(TH_03_3)_:
 -1 P_th(TH_03_2)
 +1 P_th(TH_03_3)
--300.0 u_th(TH_03_3)
 <= 10.0
 
 c_u_RampUpTH(TH_03_4)_:
 -1 P_th(TH_03_3)
 +1 P_th(TH_03_4)
--300.0 u_th(TH_03_4)
 <= 10.0
 
 c_u_RampUpTH(TH_03_5)_:
 -1 P_th(TH_03_4)
 +1 P_th(TH_03_5)
--300.0 u_th(TH_03_5)
 <= 10.0
 
 c_u_RampUpTH(TH_03_6)_:
 -1 P_th(TH_03_5)
 +1 P_th(TH_03_6)
--300.0 u_th(TH_03_6)
 <= 10.0
 
 c_u_RampUpTH(TH_03_7)_:
 -1 P_th(TH_03_6)
 +1 P_th(TH_03_7)
--300.0 u_th(TH_03_7)
 <= 10.0
 
 c_u_RampUpTH(TH_03_8)_:
 -1 P_th(TH_03_7)
 +1 P_th(TH_03_8)
--300.0 u_th(TH_03_8)
 <= 10.0
 
 c_u_RampUpTH(TH_03_9)_:
 -1 P_th(TH_03_8)
 +1 P_th(TH_03_9)
--300.0 u_th(TH_03_9)
 <= 10.0
 
 c_u_RampUpTH(TH_03_10)_:
 -1 P_th(TH_03_9)
 +1 P_th(TH_03_10)
--300.0 u_th(TH_03_10)
 <= 10.0
 
 c_u_RampUpTH(TH_03_11)_:
 -1 P_th(TH_03_10)
 +1 P_th(TH_03_11)
--300.0 u_th(TH_03_11)
 <= 10.0
 
 c_u_RampUpTH(TH_03_12)_:
 -1 P_th(TH_03_11)
 +1 P_th(TH_03_12)
--300.0 u_th(TH_03_12)
 <= 10.0
 
 c_u_RampUpTH(TH_03_13)_:
 -1 P_th(TH_03_12)
 +1 P_th(TH_03_13)
--300.0 u_th(TH_03_13)
 <= 10.0
 
 c_u_RampUpTH(TH_03_14)_:
 -1 P_th(TH_03_13)
 +1 P_th(TH_03_14)
--300.0 u_th(TH_03_14)
 <= 10.0
 
 c_u_RampUpTH(TH_03_15)_:
 -1 P_th(TH_03_14)
 +1 P_th(TH_03_15)
--300.0 u_th(TH_03_15)
 <= 10.0
 
 c_u_RampUpTH(TH_03_16)_:
 -1 P_th(TH_03_15)
 +1 P_th(TH_03_16)
--300.0 u_th(TH_03_16)
 <= 10.0
 
 c_u_RampUpTH(TH_03_17)_:
 -1 P_th(TH_03_16)
 +1 P_th(TH_03_17)
--300.0 u_th(TH_03_17)
 <= 10.0
 
 c_u_RampUpTH(TH_03_18)_:
 -1 P_th(TH_03_17)
 +1 P_th(TH_03_18)
--300.0 u_th(TH_03_18)
 <= 10.0
 
 c_u_RampUpTH(TH_03_19)_:
 -1 P_th(TH_03_18)
 +1 P_th(TH_03_19)
--300.0 u_th(TH_03_19)
 <= 10.0
 
 c_u_RampUpTH(TH_03_20)_:
 -1 P_th(TH_03_19)
 +1 P_th(TH_03_20)
--300.0 u_th(TH_03_20)
 <= 10.0
 
 c_u_RampUpTH(TH_03_21)_:
 -1 P_th(TH_03_20)
 +1 P_th(TH_03_21)
--300.0 u_th(TH_03_21)
 <= 10.0
 
 c_u_RampUpTH(TH_03_22)_:
 -1 P_th(TH_03_21)
 +1 P_th(TH_03_22)
--300.0 u_th(TH_03_22)
 <= 10.0
 
 c_u_RampUpTH(TH_03_23)_:
 -1 P_th(TH_03_22)
 +1 P_th(TH_03_23)
--300.0 u_th(TH_03_23)
 <= 10.0
 
 c_u_RampUpTH(TH_03_24)_:
 -1 P_th(TH_03_23)
 +1 P_th(TH_03_24)
--300.0 u_th(TH_03_24)
 <= 10.0
 
 c_u_RampDownTH(TH_01_2)_:
@@ -4175,139 +4128,116 @@ c_u_RampDownTH(TH_02_24)_:
 c_u_RampDownTH(TH_03_2)_:
 +1 P_th(TH_03_1)
 -1 P_th(TH_03_2)
--300.0 d_th(TH_03_2)
 <= 10.0
 
 c_u_RampDownTH(TH_03_3)_:
 +1 P_th(TH_03_2)
 -1 P_th(TH_03_3)
--300.0 d_th(TH_03_3)
 <= 10.0
 
 c_u_RampDownTH(TH_03_4)_:
 +1 P_th(TH_03_3)
 -1 P_th(TH_03_4)
--300.0 d_th(TH_03_4)
 <= 10.0
 
 c_u_RampDownTH(TH_03_5)_:
 +1 P_th(TH_03_4)
 -1 P_th(TH_03_5)
--300.0 d_th(TH_03_5)
 <= 10.0
 
 c_u_RampDownTH(TH_03_6)_:
 +1 P_th(TH_03_5)
 -1 P_th(TH_03_6)
--300.0 d_th(TH_03_6)
 <= 10.0
 
 c_u_RampDownTH(TH_03_7)_:
 +1 P_th(TH_03_6)
 -1 P_th(TH_03_7)
--300.0 d_th(TH_03_7)
 <= 10.0
 
 c_u_RampDownTH(TH_03_8)_:
 +1 P_th(TH_03_7)
 -1 P_th(TH_03_8)
--300.0 d_th(TH_03_8)
 <= 10.0
 
 c_u_RampDownTH(TH_03_9)_:
 +1 P_th(TH_03_8)
 -1 P_th(TH_03_9)
--300.0 d_th(TH_03_9)
 <= 10.0
 
 c_u_RampDownTH(TH_03_10)_:
 +1 P_th(TH_03_9)
 -1 P_th(TH_03_10)
--300.0 d_th(TH_03_10)
 <= 10.0
 
 c_u_RampDownTH(TH_03_11)_:
 +1 P_th(TH_03_10)
 -1 P_th(TH_03_11)
--300.0 d_th(TH_03_11)
 <= 10.0
 
 c_u_RampDownTH(TH_03_12)_:
 +1 P_th(TH_03_11)
 -1 P_th(TH_03_12)
--300.0 d_th(TH_03_12)
 <= 10.0
 
 c_u_RampDownTH(TH_03_13)_:
 +1 P_th(TH_03_12)
 -1 P_th(TH_03_13)
--300.0 d_th(TH_03_13)
 <= 10.0
 
 c_u_RampDownTH(TH_03_14)_:
 +1 P_th(TH_03_13)
 -1 P_th(TH_03_14)
--300.0 d_th(TH_03_14)
 <= 10.0
 
 c_u_RampDownTH(TH_03_15)_:
 +1 P_th(TH_03_14)
 -1 P_th(TH_03_15)
--300.0 d_th(TH_03_15)
 <= 10.0
 
 c_u_RampDownTH(TH_03_16)_:
 +1 P_th(TH_03_15)
 -1 P_th(TH_03_16)
--300.0 d_th(TH_03_16)
 <= 10.0
 
 c_u_RampDownTH(TH_03_17)_:
 +1 P_th(TH_03_16)
 -1 P_th(TH_03_17)
--300.0 d_th(TH_03_17)
 <= 10.0
 
 c_u_RampDownTH(TH_03_18)_:
 +1 P_th(TH_03_17)
 -1 P_th(TH_03_18)
--300.0 d_th(TH_03_18)
 <= 10.0
 
 c_u_RampDownTH(TH_03_19)_:
 +1 P_th(TH_03_18)
 -1 P_th(TH_03_19)
--300.0 d_th(TH_03_19)
 <= 10.0
 
 c_u_RampDownTH(TH_03_20)_:
 +1 P_th(TH_03_19)
 -1 P_th(TH_03_20)
--300.0 d_th(TH_03_20)
 <= 10.0
 
 c_u_RampDownTH(TH_03_21)_:
 +1 P_th(TH_03_20)
 -1 P_th(TH_03_21)
--300.0 d_th(TH_03_21)
 <= 10.0
 
 c_u_RampDownTH(TH_03_22)_:
 +1 P_th(TH_03_21)
 -1 P_th(TH_03_22)
--300.0 d_th(TH_03_22)
 <= 10.0
 
 c_u_RampDownTH(TH_03_23)_:
 +1 P_th(TH_03_22)
 -1 P_th(TH_03_23)
--300.0 d_th(TH_03_23)
 <= 10.0
 
 c_u_RampDownTH(TH_03_24)_:
 +1 P_th(TH_03_23)
 -1 P_th(TH_03_24)
--300.0 d_th(TH_03_24)
 <= 10.0
 
 c_u_MinUpTH(TH_01_1)_:
@@ -5236,579 +5166,579 @@ c_u_MinDownTH(TH_03_24)_:
 
 c_e_ReserveBalanceUp(_632__1)_:
 +1 R_up(TH_02_1)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__2)_:
 +1 R_up(TH_02_2)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__3)_:
 +1 R_up(TH_02_3)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__4)_:
 +1 R_up(TH_02_4)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__5)_:
 +1 R_up(TH_02_5)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__6)_:
 +1 R_up(TH_02_6)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__7)_:
 +1 R_up(TH_02_7)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__8)_:
 +1 R_up(TH_02_8)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__9)_:
 +1 R_up(TH_02_9)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__10)_:
 +1 R_up(TH_02_10)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__11)_:
 +1 R_up(TH_02_11)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__12)_:
 +1 R_up(TH_02_12)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__13)_:
 +1 R_up(TH_02_13)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__14)_:
 +1 R_up(TH_02_14)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__15)_:
 +1 R_up(TH_02_15)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__16)_:
 +1 R_up(TH_02_16)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__17)_:
 +1 R_up(TH_02_17)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__18)_:
 +1 R_up(TH_02_18)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__19)_:
 +1 R_up(TH_02_19)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__20)_:
 +1 R_up(TH_02_20)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__21)_:
 +1 R_up(TH_02_21)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__22)_:
 +1 R_up(TH_02_22)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__23)_:
 +1 R_up(TH_02_23)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_632__24)_:
 +1 R_up(TH_02_24)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__1)_:
 +1 R_up(TH_03_1)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__2)_:
 +1 R_up(TH_03_2)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__3)_:
 +1 R_up(TH_03_3)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__4)_:
 +1 R_up(TH_03_4)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__5)_:
 +1 R_up(TH_03_5)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__6)_:
 +1 R_up(TH_03_6)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__7)_:
 +1 R_up(TH_03_7)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__8)_:
 +1 R_up(TH_03_8)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__9)_:
 +1 R_up(TH_03_9)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__10)_:
 +1 R_up(TH_03_10)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__11)_:
 +1 R_up(TH_03_11)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__12)_:
 +1 R_up(TH_03_12)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__13)_:
 +1 R_up(TH_03_13)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__14)_:
 +1 R_up(TH_03_14)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__15)_:
 +1 R_up(TH_03_15)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__16)_:
 +1 R_up(TH_03_16)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__17)_:
 +1 R_up(TH_03_17)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__18)_:
 +1 R_up(TH_03_18)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__19)_:
 +1 R_up(TH_03_19)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__20)_:
 +1 R_up(TH_03_20)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__21)_:
 +1 R_up(TH_03_21)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__22)_:
 +1 R_up(TH_03_22)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__23)_:
 +1 R_up(TH_03_23)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_633__24)_:
 +1 R_up(TH_03_24)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__1)_:
 +1 R_up(TH_01_1)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__2)_:
 +1 R_up(TH_01_2)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__3)_:
 +1 R_up(TH_01_3)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__4)_:
 +1 R_up(TH_01_4)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__5)_:
 +1 R_up(TH_01_5)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__6)_:
 +1 R_up(TH_01_6)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__7)_:
 +1 R_up(TH_01_7)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__8)_:
 +1 R_up(TH_01_8)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__9)_:
 +1 R_up(TH_01_9)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__10)_:
 +1 R_up(TH_01_10)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__11)_:
 +1 R_up(TH_01_11)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__12)_:
 +1 R_up(TH_01_12)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__13)_:
 +1 R_up(TH_01_13)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__14)_:
 +1 R_up(TH_01_14)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__15)_:
 +1 R_up(TH_01_15)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__16)_:
 +1 R_up(TH_01_16)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__17)_:
 +1 R_up(TH_01_17)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__18)_:
 +1 R_up(TH_01_18)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__19)_:
 +1 R_up(TH_01_19)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__20)_:
 +1 R_up(TH_01_20)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__21)_:
 +1 R_up(TH_01_21)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__22)_:
 +1 R_up(TH_01_22)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__23)_:
 +1 R_up(TH_01_23)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceUp(_650__24)_:
 +1 R_up(TH_01_24)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__1)_:
 +1 R_down(TH_02_1)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__2)_:
 +1 R_down(TH_02_2)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__3)_:
 +1 R_down(TH_02_3)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__4)_:
 +1 R_down(TH_02_4)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__5)_:
 +1 R_down(TH_02_5)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__6)_:
 +1 R_down(TH_02_6)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__7)_:
 +1 R_down(TH_02_7)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__8)_:
 +1 R_down(TH_02_8)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__9)_:
 +1 R_down(TH_02_9)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__10)_:
 +1 R_down(TH_02_10)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__11)_:
 +1 R_down(TH_02_11)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__12)_:
 +1 R_down(TH_02_12)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__13)_:
 +1 R_down(TH_02_13)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__14)_:
 +1 R_down(TH_02_14)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__15)_:
 +1 R_down(TH_02_15)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__16)_:
 +1 R_down(TH_02_16)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__17)_:
 +1 R_down(TH_02_17)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__18)_:
 +1 R_down(TH_02_18)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__19)_:
 +1 R_down(TH_02_19)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__20)_:
 +1 R_down(TH_02_20)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__21)_:
 +1 R_down(TH_02_21)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__22)_:
 +1 R_down(TH_02_22)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__23)_:
 +1 R_down(TH_02_23)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_632__24)_:
 +1 R_down(TH_02_24)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__1)_:
 +1 R_down(TH_03_1)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__2)_:
 +1 R_down(TH_03_2)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__3)_:
 +1 R_down(TH_03_3)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__4)_:
 +1 R_down(TH_03_4)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__5)_:
 +1 R_down(TH_03_5)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__6)_:
 +1 R_down(TH_03_6)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__7)_:
 +1 R_down(TH_03_7)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__8)_:
 +1 R_down(TH_03_8)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__9)_:
 +1 R_down(TH_03_9)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__10)_:
 +1 R_down(TH_03_10)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__11)_:
 +1 R_down(TH_03_11)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__12)_:
 +1 R_down(TH_03_12)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__13)_:
 +1 R_down(TH_03_13)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__14)_:
 +1 R_down(TH_03_14)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__15)_:
 +1 R_down(TH_03_15)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__16)_:
 +1 R_down(TH_03_16)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__17)_:
 +1 R_down(TH_03_17)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__18)_:
 +1 R_down(TH_03_18)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__19)_:
 +1 R_down(TH_03_19)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__20)_:
 +1 R_down(TH_03_20)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__21)_:
 +1 R_down(TH_03_21)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__22)_:
 +1 R_down(TH_03_22)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__23)_:
 +1 R_down(TH_03_23)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_633__24)_:
 +1 R_down(TH_03_24)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__1)_:
 +1 R_down(TH_01_1)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__2)_:
 +1 R_down(TH_01_2)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__3)_:
 +1 R_down(TH_01_3)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__4)_:
 +1 R_down(TH_01_4)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__5)_:
 +1 R_down(TH_01_5)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__6)_:
 +1 R_down(TH_01_6)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__7)_:
 +1 R_down(TH_01_7)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__8)_:
 +1 R_down(TH_01_8)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__9)_:
 +1 R_down(TH_01_9)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__10)_:
 +1 R_down(TH_01_10)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__11)_:
 +1 R_down(TH_01_11)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__12)_:
 +1 R_down(TH_01_12)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__13)_:
 +1 R_down(TH_01_13)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__14)_:
 +1 R_down(TH_01_14)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__15)_:
 +1 R_down(TH_01_15)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__16)_:
 +1 R_down(TH_01_16)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__17)_:
 +1 R_down(TH_01_17)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__18)_:
 +1 R_down(TH_01_18)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__19)_:
 +1 R_down(TH_01_19)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__20)_:
 +1 R_down(TH_01_20)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__21)_:
 +1 R_down(TH_01_21)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__22)_:
 +1 R_down(TH_01_22)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__23)_:
 +1 R_down(TH_01_23)
-= 10.0
+= 20.0
 
 c_e_ReserveBalanceDown(_650__24)_:
 +1 R_down(TH_01_24)
-= 10.0
+= 20.0
 
 c_u_ReserveCouplingUp(TH_01_1)_:
 +1 P_th(TH_01_1)
@@ -6100,145 +6030,121 @@ c_u_ReserveCouplingUp(TH_02_24)_:
 
 c_u_ReserveCouplingUp(TH_03_1)_:
 +1 P_th(TH_03_1)
--300.0 x_th(TH_03_1)
 +1 R_up(TH_03_1)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_2)_:
 +1 P_th(TH_03_2)
--300.0 x_th(TH_03_2)
 +1 R_up(TH_03_2)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_3)_:
 +1 P_th(TH_03_3)
--300.0 x_th(TH_03_3)
 +1 R_up(TH_03_3)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_4)_:
 +1 P_th(TH_03_4)
--300.0 x_th(TH_03_4)
 +1 R_up(TH_03_4)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_5)_:
 +1 P_th(TH_03_5)
--300.0 x_th(TH_03_5)
 +1 R_up(TH_03_5)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_6)_:
 +1 P_th(TH_03_6)
--300.0 x_th(TH_03_6)
 +1 R_up(TH_03_6)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_7)_:
 +1 P_th(TH_03_7)
--300.0 x_th(TH_03_7)
 +1 R_up(TH_03_7)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_8)_:
 +1 P_th(TH_03_8)
--300.0 x_th(TH_03_8)
 +1 R_up(TH_03_8)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_9)_:
 +1 P_th(TH_03_9)
--300.0 x_th(TH_03_9)
 +1 R_up(TH_03_9)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_10)_:
 +1 P_th(TH_03_10)
--300.0 x_th(TH_03_10)
 +1 R_up(TH_03_10)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_11)_:
 +1 P_th(TH_03_11)
--300.0 x_th(TH_03_11)
 +1 R_up(TH_03_11)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_12)_:
 +1 P_th(TH_03_12)
--300.0 x_th(TH_03_12)
 +1 R_up(TH_03_12)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_13)_:
 +1 P_th(TH_03_13)
--300.0 x_th(TH_03_13)
 +1 R_up(TH_03_13)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_14)_:
 +1 P_th(TH_03_14)
--300.0 x_th(TH_03_14)
 +1 R_up(TH_03_14)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_15)_:
 +1 P_th(TH_03_15)
--300.0 x_th(TH_03_15)
 +1 R_up(TH_03_15)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_16)_:
 +1 P_th(TH_03_16)
--300.0 x_th(TH_03_16)
 +1 R_up(TH_03_16)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_17)_:
 +1 P_th(TH_03_17)
--300.0 x_th(TH_03_17)
 +1 R_up(TH_03_17)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_18)_:
 +1 P_th(TH_03_18)
--300.0 x_th(TH_03_18)
 +1 R_up(TH_03_18)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_19)_:
 +1 P_th(TH_03_19)
--300.0 x_th(TH_03_19)
 +1 R_up(TH_03_19)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_20)_:
 +1 P_th(TH_03_20)
--300.0 x_th(TH_03_20)
 +1 R_up(TH_03_20)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_21)_:
 +1 P_th(TH_03_21)
--300.0 x_th(TH_03_21)
 +1 R_up(TH_03_21)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_22)_:
 +1 P_th(TH_03_22)
--300.0 x_th(TH_03_22)
 +1 R_up(TH_03_22)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_23)_:
 +1 P_th(TH_03_23)
--300.0 x_th(TH_03_23)
 +1 R_up(TH_03_23)
 <= 0
 
 c_u_ReserveCouplingUp(TH_03_24)_:
 +1 P_th(TH_03_24)
--300.0 x_th(TH_03_24)
 +1 R_up(TH_03_24)
 <= 0
 
@@ -6532,147 +6438,123 @@ c_u_ReserveCouplingDown(TH_02_24)_:
 
 c_u_ReserveCouplingDown(TH_03_1)_:
 -1 P_th(TH_03_1)
-+30.0 x_th(TH_03_1)
 +1 R_down(TH_03_1)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_2)_:
 -1 P_th(TH_03_2)
-+30.0 x_th(TH_03_2)
 +1 R_down(TH_03_2)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_3)_:
 -1 P_th(TH_03_3)
-+30.0 x_th(TH_03_3)
 +1 R_down(TH_03_3)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_4)_:
 -1 P_th(TH_03_4)
-+30.0 x_th(TH_03_4)
 +1 R_down(TH_03_4)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_5)_:
 -1 P_th(TH_03_5)
-+30.0 x_th(TH_03_5)
 +1 R_down(TH_03_5)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_6)_:
 -1 P_th(TH_03_6)
-+30.0 x_th(TH_03_6)
 +1 R_down(TH_03_6)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_7)_:
 -1 P_th(TH_03_7)
-+30.0 x_th(TH_03_7)
 +1 R_down(TH_03_7)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_8)_:
 -1 P_th(TH_03_8)
-+30.0 x_th(TH_03_8)
 +1 R_down(TH_03_8)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_9)_:
 -1 P_th(TH_03_9)
-+30.0 x_th(TH_03_9)
 +1 R_down(TH_03_9)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_10)_:
 -1 P_th(TH_03_10)
-+30.0 x_th(TH_03_10)
 +1 R_down(TH_03_10)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_11)_:
 -1 P_th(TH_03_11)
-+30.0 x_th(TH_03_11)
 +1 R_down(TH_03_11)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_12)_:
 -1 P_th(TH_03_12)
-+30.0 x_th(TH_03_12)
 +1 R_down(TH_03_12)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_13)_:
 -1 P_th(TH_03_13)
-+30.0 x_th(TH_03_13)
 +1 R_down(TH_03_13)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_14)_:
 -1 P_th(TH_03_14)
-+30.0 x_th(TH_03_14)
 +1 R_down(TH_03_14)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_15)_:
 -1 P_th(TH_03_15)
-+30.0 x_th(TH_03_15)
 +1 R_down(TH_03_15)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_16)_:
 -1 P_th(TH_03_16)
-+30.0 x_th(TH_03_16)
 +1 R_down(TH_03_16)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_17)_:
 -1 P_th(TH_03_17)
-+30.0 x_th(TH_03_17)
 +1 R_down(TH_03_17)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_18)_:
 -1 P_th(TH_03_18)
-+30.0 x_th(TH_03_18)
 +1 R_down(TH_03_18)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_19)_:
 -1 P_th(TH_03_19)
-+30.0 x_th(TH_03_19)
 +1 R_down(TH_03_19)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_20)_:
 -1 P_th(TH_03_20)
-+30.0 x_th(TH_03_20)
 +1 R_down(TH_03_20)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_21)_:
 -1 P_th(TH_03_21)
-+30.0 x_th(TH_03_21)
 +1 R_down(TH_03_21)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_22)_:
 -1 P_th(TH_03_22)
-+30.0 x_th(TH_03_22)
 +1 R_down(TH_03_22)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_23)_:
 -1 P_th(TH_03_23)
-+30.0 x_th(TH_03_23)
 +1 R_down(TH_03_23)
-<= 0
+<= 0.0
 
 c_u_ReserveCouplingDown(TH_03_24)_:
 -1 P_th(TH_03_24)
-+30.0 x_th(TH_03_24)
 +1 R_down(TH_03_24)
-<= 0
+<= 0.0
 
 bounds
    0 <= P_th(TH_01_1) <= +inf

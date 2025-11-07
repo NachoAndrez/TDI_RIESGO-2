@@ -1,5 +1,5 @@
 
-Gurobi 12.0.3 (win64) logging started Thu Nov  6 22:25:42 2025
+Gurobi 12.0.3 (win64) logging started Fri Nov  7 10:22:09 2025
 
 Set parameter LogFile to value "logs//log.txt"
 Set parameter QCPDual to value 1
@@ -13,30 +13,21 @@ MIPGap  0.005
 QCPDual  1
 Threads  4
 
-Optimize a model with 1098 rows, 864 columns and 2871 nonzeros
-Model fingerprint: 0xaae2ea29
+Optimize a model with 1098 rows, 864 columns and 2753 nonzeros
+Model fingerprint: 0x1da9724c
 Variable types: 648 continuous, 216 integer (216 binary)
 Coefficient statistics:
   Matrix range     [1e+00, 3e+02]
   Objective range  [1e+00, 1e+03]
   Bounds range     [1e-01, 1e+00]
   RHS range        [5e-02, 4e+04]
-Presolve removed 1085 rows and 848 columns
+Presolve removed 0 rows and 72 columns
 Presolve time: 0.01s
-Presolved: 13 rows, 16 columns, 30 nonzeros
-Variable types: 16 continuous, 0 integer (0 binary)
 
-Root relaxation: objective 6.621700e+04, 11 iterations, 0.00 seconds (0.00 work units)
+Explored 0 nodes (0 simplex iterations) in 0.02 seconds (0.00 work units)
+Thread count was 1 (of 12 available processors)
 
-    Nodes    |    Current Node    |     Objective Bounds      |     Work
- Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+Solution count 0
 
-*    0     0               0    66217.000000 66217.0000  0.00%     -    0s
-
-Explored 1 nodes (11 simplex iterations) in 0.03 seconds (0.00 work units)
-Thread count was 4 (of 12 available processors)
-
-Solution count 1: 66217 
-
-Optimal solution found (tolerance 5.00e-03)
-Best objective 6.621700000000e+04, best bound 6.621700000000e+04, gap 0.0000%
+Model is infeasible
+Best objective -, best bound -, gap -
