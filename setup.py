@@ -102,7 +102,7 @@ try:
 
     # 2) Crear OutputManager.
     #    NOTA: OutputManager no necesita las 2 reservas; pásale solo una para evitar TypeError
-    crear_outputmanager = OutputManager(PV, red, tiempo, thermal, otros, Demanda, reserva_up, Wind)
+    crear_outputmanager = OutputManager(PV, red, tiempo, thermal, otros, Demanda, reserva_up,reserva_down=reserva_down, Wind=Wind)
 
     # 3) Sufijo para importar duales (lo usaremos en la corrida LP)
     if not hasattr(model, "dual"):
