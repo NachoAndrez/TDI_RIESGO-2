@@ -3,7 +3,7 @@ import in_out.reader as reader
 class Time:
     def __init__(self):
         self.archivo = 'data/datos.xlsx'
-        self.hoja = 'Time_Series'
+        self.hoja = 'dem'
 
     def get(self, column, keys= None):
         if keys:
@@ -18,11 +18,5 @@ class Time:
             times.append(int(t))
         return times
 
-    def get_marginal_cost(self, keys= None):
-        return float(self.get('marginal_cost_2', str(keys)))
-    
-    def get_fix_cost(self, keys= None):
-        return float(self.get('fix_cost', str(keys)))
-    
     def get_timestep(self, keys= None):
-        return self.get('delta_t', keys)
+        return 1

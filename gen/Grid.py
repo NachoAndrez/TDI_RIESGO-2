@@ -1,10 +1,10 @@
 import in_out.reader as reader
 import math
-class Grid:
+class Grid_grid:
     def __init__(self):
         self.archivo = 'data/datos.xlsx'
-        self.hoja = 'Grid'
-        self.hoja_nodos = 'Nodos'
+        self.hoja = 'red'
+        self.hoja_nodos = 'nodos'
 
     def get(self, column, keys= None):
         if keys:
@@ -23,11 +23,7 @@ class Grid:
             return reader.get_column(self.archivo, self.hoja_nodos, column)
 
     def get_nodes(self, keys= None):
-        lista_nodos = []
-        for x in self.getN('nodes', keys):
-            if (x!= '600'):
-                lista_nodos.append(x)
-        return lista_nodos
+        return self.getN('nodes', keys)
     
     def get_conect_in(self, keys= None):
         return self.get('conect_in', keys)
@@ -36,10 +32,7 @@ class Grid:
         return self.get('conect_out', keys)
     
     def get_max_flow(self, keys= None):
-        return self.get('max_flow', keys)
-    
-    def get_grid_limit(self, keys= None):
-        return self.get('empalme_max', keys)
+        return float(self.get('max_flow', keys))
     
     def get_line_ids(self, keys= None):
         return self.get('id', keys)
@@ -88,5 +81,3 @@ class Grid:
     def get_reactance(self, keys= None):
         return float(self.get('reactance', keys))
     
-    def get_flow_limit(self, keys= None):
-        return float(self.get('max_flow_real', keys))

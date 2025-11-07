@@ -1,9 +1,9 @@
 import in_out.reader as reader
 
-class DEMAND:
+class ActiveLoad:
     def __init__(self):
         self.archivo = 'data/datos.xlsx'
-        self.hoja = 'Dem'
+        self.hoja = 'dem'
 
     def get(self, column, keys= None):
         if keys:

@@ -1,0 +1,42 @@
+
+Gurobi 12.0.3 (win64) logging started Thu Nov  6 22:25:42 2025
+
+Set parameter LogFile to value "logs//log.txt"
+Set parameter QCPDual to value 1
+Gurobi Optimizer version 12.0.3 build v12.0.3rc0 (win64 - Windows 11.0 (26100.2))
+
+CPU model: 12th Gen Intel(R) Core(TM) i7-1255U, instruction set [SSE2|AVX|AVX2]
+Thread count: 10 physical cores, 12 logical processors, using up to 4 threads
+
+Non-default parameters:
+MIPGap  0.005
+QCPDual  1
+Threads  4
+
+Optimize a model with 1098 rows, 864 columns and 2871 nonzeros
+Model fingerprint: 0xaae2ea29
+Variable types: 648 continuous, 216 integer (216 binary)
+Coefficient statistics:
+  Matrix range     [1e+00, 3e+02]
+  Objective range  [1e+00, 1e+03]
+  Bounds range     [1e-01, 1e+00]
+  RHS range        [5e-02, 4e+04]
+Presolve removed 1085 rows and 848 columns
+Presolve time: 0.01s
+Presolved: 13 rows, 16 columns, 30 nonzeros
+Variable types: 16 continuous, 0 integer (0 binary)
+
+Root relaxation: objective 6.621700e+04, 11 iterations, 0.00 seconds (0.00 work units)
+
+    Nodes    |    Current Node    |     Objective Bounds      |     Work
+ Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
+
+*    0     0               0    66217.000000 66217.0000  0.00%     -    0s
+
+Explored 1 nodes (11 simplex iterations) in 0.03 seconds (0.00 work units)
+Thread count was 4 (of 12 available processors)
+
+Solution count 1: 66217 
+
+Optimal solution found (tolerance 5.00e-03)
+Best objective 6.621700000000e+04, best bound 6.621700000000e+04, gap 0.0000%

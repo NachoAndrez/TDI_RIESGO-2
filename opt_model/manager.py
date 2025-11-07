@@ -1,79 +1,93 @@
+# opt_model/manager.py
 import time
-import pandas as pd
-import pyomo.environ as pyo
 import os
 import sys
-# Importa bloques individuales desde functions.py
-from opt_model.functions import OptSets, OptVars, OptConstraints, OptObjective, OutputManager
+import pandas as pd
+import pyomo.environ as pyo
+from pyomo.opt import TerminationCondition
+
+# Importa bloques desde functions.py
+from opt_model.functions import OptSets, OptVars, OptConstraints, OptObjective
 
 class OptModel:
-    def __init__(self, pv, grid, time, Generator, BESS, Demand):
-        self.pv = pv
-        self.grid = grid
-        self.time = time
-        self.conv_gen = Generator
-        self.BESS = BESS
-        self.Demand = Demand
-        self.constraint_rules = OptConstraints(pv, grid, time, Generator, BESS, Demand)
-        self.objective_rules = OptObjective(pv, grid, time, Generator, BESS, Demand)
-        self.bound_rules = OptVars(pv, grid, time, Generator, BESS, Demand)
-        self.set_builder = OptSets(pv, grid, time, Generator, BESS, Demand)
-        self.output_manager = OutputManager(pv, grid, time, Generator, BESS, Demand)
-        self.model = self.build_model()
-
-
+    """
+    Firma alineada con OptRules.__init__ en functions_pyomo.py:
+    (PV, red, tiempo, thermal, otros, Demanda, reserva_up, reserva_down, Wind)
+    """
+    def __init__(self, PV, red, tiempo, thermal, otros, Demanda, reserva_up, reserva_down, Wind):
+        self.pv           = PV
+        self.grid         = red
+        self.time         = tiempo
+        self.thermal      = thermal
+        self.others       = otros
+        self.load         = Demanda
+        self.reserva_up   = reserva_up
+        self.reserva_down = reserva_down
+        self.Wind         = Wind
 
     def build_model(self):
+        m = pyo.ConcreteModel()
 
-        model = pyo.ConcreteModel()
-        #Completar
-        self.set_builder.build_sets(model)
-        self.bound_rules.build_all_variables(model)
-        self.constraint_rules.build_all_constraints(model)
-        self.objective_rules = OptObjective(self.pv, self.grid, self.time, self.conv_gen, self.BESS, self.Demand)
-        model.op_cost=pyo.Expression(rule=self.objective_rules.build_objective(model))
-        model.obj = pyo.Objective(rule=model.op_cost)
+        # Sets, Variables, Restricciones
+        OptSets(self.pv, self.grid, self.time, self.thermal, self.others,
+                self.load, self.reserva_up, self.reserva_down, self.Wind).build_sets(m)
 
-        # write model #
-        filename = 'model.lp'
-        model.write(filename, io_options={'symbolic_solver_labels': True})
-        return model
+        OptVars(self.pv, self.grid, self.time, self.thermal, self.others,
+                self.load, self.reserva_up, self.reserva_down, self.Wind).build_all_variables(m)
 
+        OptConstraints(self.pv, self.grid, self.time, self.thermal, self.others,
+                       self.load, self.reserva_up, self.reserva_down, self.Wind).build_all_constraints(m)
 
-    def solve_model(self, gap, solvername, log_folder="."):
+        # Objetivo (functions_pyomo.OptObjective.build_objective retorna una expresión)
+        obj_expr = OptObjective(self.pv, self.grid, self.time, self.thermal, self.others,
+                                self.load, self.reserva_up, self.reserva_down, self.Wind).build_objective(m)
+        m.OBJ = pyo.Objective(expr=obj_expr, sense=pyo.minimize)
 
-        log_file = f"{log_folder}/log.txt"
-        if os.path.exists(log_file):
-            os.remove(log_file)
+        # (Opcional) escribir el LP para debug
+        try:
+            m.write('model.lp', io_options={'symbolic_solver_labels': True})
+        except Exception:
+            pass
 
+        return m
+
+    def solve_model(self, gap, solvername, log_folder=".", model=None):
+        if model is None:
+            model = self.build_model()
+
+        # Preparar solver
         if solvername == 'glpk':
             solverpath_folder = 'C:\\glpk\\w64'
             sys.path.append(solverpath_folder)
-            opt = pyo.SolverFactory('glpk',tee=True)
+            opt = pyo.SolverFactory('glpk', tee=True)
             opt.options['mipgap'] = gap
-            opt.options['log']="log.out"
-            opt.options['cuts']=""
-            opt.options['fpump']=""
-
+            opt.options['log'] = "log.out"
         elif solvername == 'gurobi':
-
-            opt = pyo.SolverFactory('gurobi', solver_io="python")
-            #opt.options['outlev'] = 1
+            opt = pyo.SolverFactory('gurobi')
             opt.options['Threads'] = 4
-            opt.options['LogToConsole'] = 1
-            opt.options['OutputFlag'] = 1
-            opt.options['MIPGap'] =gap
-            opt.options['LogFile'] = log_file
+            opt.options['MIPGap']  = gap
+            try:
+                os.makedirs(log_folder, exist_ok=True)
+                opt.options['LogFile'] = os.path.join(log_folder, 'gurobi.log')
+            except Exception:
+                pass
+        else:
+            opt = pyo.SolverFactory(solvername)
 
         print("Solving opt model")
-        time_start = time.time()
-        result=opt.solve(self.model)
-        self.time_total = time.time() - time_start
-        self.solution_status=result.solver.termination_condition
-        self.opt_cost_result=-1
+        t0 = time.time()
+        results = opt.solve(model, tee=False, load_solutions=True)
+        dt = time.time() - t0
 
-        if (self.solution_status=='optimal'):
-            self.opt_cost_result = pyo.value(self.model.op_cost)
-            print("Solution time [sec]:", self.time_total)
-            print("Operation Cost:", self.opt_cost_result)
-        return 0
+        term = getattr(results.solver, 'termination_condition', None)
+        if term == TerminationCondition.optimal:
+            try:
+                obj_val = pyo.value(model.OBJ)
+                print(f"Solution time [sec]: {dt:.2f}")
+                print(f"Operation Cost: {obj_val:.6f}")
+            except Exception:
+                pass
+        else:
+            print("Solver termination:", term)
+
+        return results
